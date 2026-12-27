@@ -1,0 +1,83 @@
+# Deciderly
+
+One page for every question Claude has for you.
+
+When Claude works on more than one project, its questions get lost in long chats. Deciderly puts them on one private page. You see one question at a time, with the options side by side, what Claude suggests and how sure it is.
+
+![The first screen of Deciderly with eight example questions](docs/home.png)
+
+## What you can do
+
+- **Decide fast.** Compare the options in a table, or accept the suggestion with one key.
+- **Say "I don't understand".** One button, and Claude writes the question again in simpler words, with an example.
+- **Ask back.** Ask "why not the second option?" or "make another design" on the question. You see each step and the answer there.
+- **Get a second opinion on a ticket.** Critics check the text. You accept, change or skip each suggested fix, and the text updates at once.
+- **Answer any type of question.** Decisions, texts to approve, open questions, tests and reports.
+- **Leave it for later.** Choose this evening, tomorrow or Sunday. The question comes back by itself.
+- **Send once.** Your answers go back to the Claude session that asked.
+
+## Install
+
+You need a paid Claude plan with artifacts.
+
+In Claude Code:
+
+```
+claude plugin marketplace add shayafek/deciderly
+claude plugin install deciderly@deciderly
+```
+
+Then start a session and write:
+
+> Set up Deciderly
+
+Claude makes your own private copy and gives you the link.
+
+## Examples
+
+Write these in a Claude session:
+
+1. `Set up Deciderly` makes your page, one time.
+2. `Compare three ways to add sign-in to this app and put the decision on Deciderly` gives you a question with the options side by side.
+3. `Write a ticket for the export button, do a critic review and put it on Deciderly` gives you the ticket with suggested fixes to accept, change or skip.
+4. `Put every open question from this session on Deciderly` moves all open questions to the page.
+
+## Your data
+
+- The page is an artifact in your own Claude account. It is private until you share it. Do not share your own page publicly. Share this repository or the demo.
+- Your questions, answers and messages are in the database of your artifact.
+- This project has no server, and the author gets no data.
+- Quick answers on the page go to Claude with your own account and usage.
+- The page loads two fonts from Google Fonts. It connects to nothing else outside Claude.
+
+More in [PRIVACY.md](PRIVACY.md).
+
+## Limits
+
+- An answer reaches Claude only while a session listens to the page. If none listens, the page tells you and keeps your answer.
+- Tested in Claude Code. Other Claude apps can differ.
+
+## If something does not work
+
+| Problem | What to do |
+|---|---|
+| "Claude cannot receive answers now" | Open the Claude session that asked and write `Read my answers on Deciderly`. The page kept them |
+| "Not picked up" on an answer | The session is closed or busy. Do the same as above |
+| Claude does not find the page | Write `Set up Deciderly` again. Claude looks for your page before it makes a new one |
+| The page shows an error | It is in the database of the page. Write `Check the errors on Deciderly` |
+
+## Demo
+
+[Try the demo](https://claude.ai/artifact/WKYyXQojhe3KfgvGRHK8sa), or open `demo/index.html` in a browser. It has example questions and a pretend Claude. It saves and sends nothing.
+
+## Help and feedback
+
+Open an [issue](https://github.com/shayafek/deciderly/issues). Do not put private data in it.
+
+## Not affiliated
+
+Deciderly is a community project. It is not made or endorsed by Anthropic.
+
+## License
+
+MIT

@@ -1,0 +1,49 @@
+{
+  "quick": {
+    "order": 1,
+    "name": "Quick triage",
+    "options": "accept",
+    "blocks": [
+      "undo"
+    ],
+    "rev": 1,
+    "use": "Small items that can be undone and have one clear recommendation."
+  },
+  "brief": {
+    "order": 2,
+    "name": "Decision brief",
+    "options": "list",
+    "blocks": [
+      "checked",
+      "undo"
+    ],
+    "rev": 1,
+    "use": "Items that cannot be undone, touch security or cost money, or have unchecked facts."
+  },
+  "compare": {
+    "order": 3,
+    "name": "Compare options",
+    "options": "columns",
+    "blocks": [],
+    "rev": 1,
+    "use": "Real trade-offs between two to five routes."
+  },
+  "evidence": {
+    "order": 4,
+    "name": "Evidence view",
+    "options": "list",
+    "blocks": [
+      "checked"
+    ],
+    "rev": 1,
+    "use": "Items that the user judges by looking."
+  },
+  "critic": {
+    "order": 5,
+    "name": "Critic review",
+    "options": "list",
+    "blocks": [],
+    "rev": 1,
+    "use": "A text that critics reviewed: the issues, a suggested fix for each, and the text that changes with each choice."
+  }
+}

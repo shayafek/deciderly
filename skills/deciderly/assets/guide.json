@@ -1,0 +1,47 @@
+{
+  "agent": {
+    "dives": [
+      {
+        "id": "often",
+        "name": "How often it happened",
+        "hint": "Counts the cases and shows examples."
+      },
+      {
+        "id": "tech",
+        "name": "Technical check",
+        "hint": "Reads the code and names the cause and the risk."
+      },
+      {
+        "id": "test",
+        "name": "Test it",
+        "hint": "Repeats it in a safe place and shows what happened."
+      },
+      {
+        "id": "impact",
+        "name": "Who it affects",
+        "hint": "Counts the clients, users or money involved."
+      },
+      {
+        "id": "others",
+        "name": "How others solve it",
+        "hint": "Looks at similar products and teams."
+      },
+      {
+        "id": "options",
+        "name": "More options",
+        "hint": "Looks for other ways to solve it."
+      },
+      {
+        "id": "design",
+        "name": "Another design",
+        "hint": "Makes one more version with a picture and adds it as an option."
+      },
+      {
+        "id": "more",
+        "name": "More information",
+        "hint": "Adds the facts that are missing for a safe decision."
+      }
+    ]
+  },
+  "listeners": {}
+}

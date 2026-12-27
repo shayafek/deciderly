@@ -1,0 +1,8 @@
+{
+  "name": "deciderly",
+  "owner": { "name": "shayafek" },
+  "description": "Deciderly: one page for every question Claude has for you.",
+  "plugins": [
+    { "name": "deciderly", "source": "./", "description": "One page for every question Claude has for you." }
+  ]
+}
