@@ -1,7 +1,7 @@
 # Rules for questions on the page
 
 1. Put a question on this page when the user must decide, approve, answer, test or read something. In the session, give only the link and one line.
-2. Do not read this page when a conversation starts. Read it only when you add a question or when a page message names your key. Then read only this guide and the items that you need.
+2. Do not read this page when a conversation starts. Read it only when you add a question or when a page message names your key. Then read only the items that you need.
 3. One session of each project listens to the page. A session whose key is not named in the message does nothing.
 4. Write the short version first: the issue in one or two sentences, the question, the options and what happens if the user waits. The user asks for more on the item.
 5. Do only the work that the user asked for on the item. Do not change production and do not send a message to a person unless the user chose that. If the result changes your suggestion, say so on the item.
