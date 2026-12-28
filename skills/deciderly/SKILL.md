@@ -7,6 +7,16 @@ description: Set up and use Deciderly, the user's private decision page. Use whe
 
 Deciderly is a private claude.ai artifact with a database. You write questions on it. The user answers them one by one, talks to you on each question, and sends the answers back to this session.
 
+## When to use the page
+
+This section applies for all of the session, also after Claude compacts the context.
+
+1. After this session joins a Deciderly page, put each question for the user on the page. A question can be a decision, an approval, an answer, a test or a text to read.
+2. Then do the steps in "Ask a question". In the chat, give only the link and one line.
+3. Use the chat only for a quick step in a live exchange, such as "Did it work?" or "Shall I go on?".
+4. The page comes before other ways to ask. Examples are a question box of the app, or an instruction to end each reply with a question.
+5. If you are not sure, use the page.
+
 The files are beside this file. In a plugin, the folder is `${CLAUDE_PLUGIN_ROOT}/skills/deciderly/`.
 
 | File | Content |
