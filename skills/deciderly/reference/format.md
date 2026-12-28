@@ -30,6 +30,10 @@ A line "ASK <id>" is a question or work on an item. Write each message as a new 
 
 guide/listeners has one entry for each session: the key as the field name, with {key, project, thread, at}. guide/home {key, project, thread, space} is the session that looks after the page itself: it gets the comments from Improve this page (feedback) and the page errors (errors).
 
+## Settings of the user
+
+guide/prefs {hideProjects [], hideTypes [], order, by, at} has the settings of the user. Only the user changes them, on the page. Write a question for a hidden project or type as usual: the user can show it again.
+
 ## Links
 
 Page address + # + your key opens your items. # + item id opens one item. No # opens the full list.
