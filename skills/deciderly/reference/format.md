@@ -4,7 +4,7 @@ The page has a database. Each heading below is one part of it.
 
 ## A question
 
-items/<id>: key (your key), owner {key, project, thread (name of the session), url (its claude.ai address, if it has one)}, project, order, state open|done, type decide|approve|answer|check|info (default decide), layout compare|quick|evidence|brief|critic, kind (2 or 3 words), urgent true, askedAt (time from the clock, never change it), asOf (date of the check, for example 26 Dec), sure high|medium|low, sureWhy, title, summary, wait, question, options [{id, label, what, downside, effort, undo, image}], rec (option id), why, multi.
+items/<id>: key (your key), owner {key, project, thread (name of the session), url (its claude.ai address, if it has one)}, project, order, state open|done, type decide|approve|answer|check|info (default decide), layout compare|quick|evidence|brief|critic, kind (2 or 3 words), urgent true, askedAt (time from the clock, never change it), asOf (date of the check, for example 26 Dec), sure high|medium|low, sureWhy, title, summary, wait, question, options [{id, label, what, downside, effort, undo, image}], rec (option id), why, multi, showFrom (ISO date and time: the page keeps the item under Later until then).
 
 ## Optional fields of a question
 
@@ -20,7 +20,7 @@ After a message: read only the named items, with decisions/<id>, or the chat doc
 
 ## An answer from the user
 
-Write taken {at, by} on the item first. If taken is newer than the message, stop: another session has it. Do the work. Write state done and result. If the answer is "Already handled", do no work. An answer can also be only a note, with no option selected.
+Write taken {at, by} on the item first. If taken is newer than the message, stop: another session has it. Do the work. Write state done and result. If the answer is "Already handled", do no work. An answer can also be only a note, with no option selected. The user can delete a question on the page. If the item does not exist, do no work and do not add it again.
 
 ## The conversation on a question
 
@@ -28,7 +28,7 @@ A line "ASK <id>" is a question or work on an item. Write each message as a new 
 
 ## Listeners
 
-guide/listeners has one entry for each project: {key, thread, at}. guide/home {key, project, thread} is the session that looks after the page itself: it gets the comments from Improve this page (feedback) and the page errors (errors).
+guide/listeners has one entry for each session: the key as the field name, with {key, project, thread, at}. guide/home {key, project, thread, space} is the session that looks after the page itself: it gets the comments from Improve this page (feedback) and the page errors (errors).
 
 ## Links
 

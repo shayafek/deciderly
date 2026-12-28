@@ -13,8 +13,10 @@ When Claude works on more than one project, its questions get lost in long chats
 - **Ask back.** Ask "why not the second option?" or "make another design" on the question. You see each step and the answer there.
 - **Get a second opinion on a ticket.** Critics check the text. You accept, change or skip each suggested fix, and the text updates at once.
 - **Answer any type of question.** Decisions, texts to approve, open questions, tests and reports.
-- **Leave it for later.** Choose this evening, tomorrow or Sunday. The question comes back by itself.
-- **Send once.** Your answers go back to the Claude session that asked.
+- **Leave it for later.** Choose this evening, tomorrow or Sunday. The question comes back by itself. Claude can also set a date for a question that is not for now.
+- **Keep work and personal apart.** Use one page for everything, or a separate page for each space.
+- **Delete old questions.** One question, or all open questions of a session.
+- **Send once.** A choice is saved at once, and you can undo it. Your answers go to the Claude session that asked only when you press Send.
 
 ## Install
 
@@ -31,7 +33,7 @@ Then start a session and write:
 
 > Set up Deciderly
 
-Claude makes your own private copy and gives you the link.
+Claude asks if you want one page or separate pages, for example Work and Personal. Then it makes your own private copy and gives you the link.
 
 ## Examples
 
@@ -41,6 +43,7 @@ Write these in a Claude session:
 2. `Compare three ways to add sign-in to this app and put the decision on Deciderly` gives you a question with the options side by side.
 3. `Write a ticket for the export button, do a critic review and put it on Deciderly` gives you the ticket with suggested fixes to accept, change or skip.
 4. `Put every open question from this session on Deciderly` moves all open questions to the page.
+5. `Ask me this on Deciderly next Monday` keeps the question under Later until that day.
 
 ## Your data
 
@@ -64,6 +67,9 @@ More in [PRIVACY.md](PRIVACY.md).
 | "Claude cannot receive answers now" | Open the Claude session that asked and write `Read my answers on Deciderly`. The page kept them |
 | "Not picked up" on an answer | The session is closed or busy. Do the same as above |
 | Claude does not find the page | Write `Set up Deciderly` again. Claude looks for your page before it makes a new one |
+| Claude cannot publish the page file | Write `Copy the Deciderly page to the working folder and publish the copy`. Some apps do not let Claude publish from the plugin folder |
+| Work and personal questions are mixed | Write `Make a separate Deciderly page for this project` |
+| You updated the plugin and the page looks the same | Write `Update my Deciderly page to the new version`. Your questions stay |
 | The page shows an error | It is in the database of the page. Write `Check the errors on Deciderly` |
 
 ## Demo
