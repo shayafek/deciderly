@@ -138,7 +138,7 @@ const BLOCKS={why:'Reason',wait:'If you wait',undo:'Can it be undone',checked:'W
 const TYPES={decide:'Decide',approve:'Approve',answer:'Answer',check:'Test',info:'Read'};
 const DEF={approve:[{id:'yes',label:'Approve',what:'Claude goes on with this text.'},{id:'change',label:'Change it first',what:'Write below what to change.',note:true},{id:'no',label:'Do not do it',what:'Nothing is sent or changed.'}],check:[{id:'works',label:'It works',what:'Claude closes this check.'},{id:'wrong',label:'Something is wrong',what:'Write below what you saw.',note:true}]};
 const DIVE=[{id:'often',name:'How often it happened'},{id:'tech',name:'Technical check'},{id:'test',name:'Test it'},{id:'impact',name:'Who it affects'},{id:'options',name:'More options'}];
-const VER='4.8';
+const VER='4.9';
 const D={errors:{},items:null,layouts:null,decisions:{},chat:{},feedback:{},layoutlog:{},guide:null};
 let S={f:{q:'',p:'',k:'',s:''},iss:{},id:null,g:null,start:'',sp:'',tab:'wait',big:false,sel:{},notes:{},ov:{},dig:{},ask:{},det:{},lat:false,think:{},more:false,fb:'',draft:null,open:false,scope:'page'},db=null,com=null,dsk=null,inst='',lis='',threads={},undoFn=null,alsoFn=null,ai=null,sig='',busy=false,tt;
 // The session that looks after the page itself. The setup writes it in guide/home.
@@ -159,7 +159,7 @@ const waiting=it=>{const m=asked(it);return m?.sentAt?m:null},queued=it=>{const 
 const steps1=(it,at)=>chat(it).filter(m=>m.from==='claude'&&m.kind==='step'&&m.at>=at);
 const todo=i=>!dec(i)&&!waiting(i)&&!queued(i),later=i=>dec(i)?.status==='later'&&!waiting(i)&&!queued(i);
 const withC=i=>!!(dec(i)?.sent||waiting(i));
-const hot1=i=>i.blocks===true||i.urgent===true||/block|security|money|bug/i.test(i.kind||'');
+const hot1=i=>i.blocks===true||(typeof i.urgent==='boolean'?i.urgent:/\b(block(s|ed|er|ers|ing)?|security|money|bugs?)\b/i.test(i.kind||''));
 // First the thread that the link names, then its project, then the others.
 const gs=()=>{const m=new Map();for(const i of live()){const o=own(i);if(!m.has(o.key))m.set(o.key,{key:o.key,o,items:[]});m.get(o.key).items.push(i)}
 const a=[...m.values()],sp=S.sp||a.find(g=>g.key===S.start)?.o.project,first={};a.forEach((g,j)=>first[g.o.project]??=j);
@@ -181,7 +181,7 @@ const askC=it=>!wantC(it)?'':`<div class="ban" id="critb">${tick(it)?`<b>Critics
 const drafted=l=>{const d=S.draft;if(!d||d.id!=='*'&&d.id!==l.id)return arr(l.blocks);return[...arr(l.blocks).filter(k=>d.ch[k]!==false),...Object.keys(d.ch).filter(k=>d.ch[k]&&!arr(l.blocks).includes(k))]};
 const lay=it=>{const l=lays().find(l=>l.id===layId(it));return{...l,blocks:drafted(l)}};
 const G=()=>D.guide?.agent||{},hears=o=>D.guide?.listeners?.[o.project]?.key,dives=()=>arr(G().dives).length?G().dives:DIVE,dname=k=>k==='view'?'Information for this view':dives().find(d=>d.id===k)?.name||k;
-const WHY={consent_required:'this page is not allowed to send comments for you yet',forbidden:'this page is not allowed to send comments for you',no_session:'no Claude thread is listening to this page right now',writers_only:'your account cannot send comments here',off:'sending is not offered in this view',unavailable:'comments are not available in this view',claude_unavailable:'Claude could not receive it',rate_limited:'too many messages were sent'};
+const WHY={consent_required:'this page is not allowed to send comments for you yet',forbidden:'this page is not allowed to send comments for you',no_session:'no Claude thread is listening to this page right now',writers_only:'your account cannot send comments here',off:'sending is not offered in this view',unavailable:'comments are not available in this view',claude_unavailable:'Claude could not receive it',rate_limited:'too many messages were sent',too_long:'the message is too long'};
 const why=c=>WHY[c]||'the message failed ('+c+')';
 const alive=id=>arr(D.items).some(i=>i.id===id&&i.state!=='done');
 const pend=()=>[...Object.entries(D.decisions).filter(([id,d])=>!d.sent&&d.status==='decided'&&alive(id)),...live().map(i=>[i.id,queued(i)]).filter(x=>x[1])].map(([id,d])=>({id,d,check:d.from==='you'}));
@@ -350,9 +350,10 @@ const put=(p,d)=>{if(!db)throw Error('no db');return db.doc(p).set(d)},put0=asyn
 const faults=new Set(),fault=(step,code)=>{const k=step+code;if(faults.has(k)||faults.size>9)return;faults.add(k);put0('errors/'+Date.now(),{step,code:String(code).slice(0,200),v:VER,item:S.id||'',status:'new',at:now()})};
 const newErr=()=>Object.entries(D.errors).filter(([,e])=>e.status==='new');
 addEventListener('error',e=>fault('page',`${e.message} (line ${e.lineno})`));addEventListener('unhandledrejection',e=>fault('page',e.reason?.message||e.reason||'unknown'));
+const MAXM=1900,head=o=>`FOR: ${o.label||ownL(o)} [${o.key}]. Other threads: do nothing. Use the deciderly skill.\n`;
 async function tell(text,at,o,mute){ // '' only when Claude really received it, else the reason code, which is also recorded
 let code='';if(!com)code='unavailable';else try{const c=await com.canSendToClaude();if(c!=='available')code=c||'unavailable';else{
-const t=(`FOR: ${o.label||ownL(o)} [${o.key}]. Other threads: do nothing. Use the deciderly skill.\n`+text).slice(0,1900);let done=false;
+const t=head(o)+text;if(t.length>MAXM)throw{code:'too_long'};let done=false;
 if(threads[o.key])try{await com.sendToClaude({threadId:threads[o.key],text:t});done=true}catch(e){if(e.code!=='not_found'&&e.code!=='reply_limit')throw e;delete threads[o.key]}
 if(!done){const r=await com.sendToClaude({anchor:await com.anchorFor($('stage')),text:t});threads[o.key]=r.threadId}}}catch(e){code=e?.code||'unknown'}
 if(code&&!mute)fault(at,code);return code}
@@ -396,20 +397,24 @@ if(await toThread(it,id,m,true))say('No quick answer now. Press “Send it to Cl
 const hid=mid(it.id),h={itemId:it.id,key:m.key,from:'helper',text:a.answer.slice(0,2000),points:arr(a.points).slice(0,6).map(x=>String(x).slice(0,300)),at:now()};D.chat[hid]=h;put0('chat/'+hid,h);
 const work=String(a.work||'').trim();if(work)await toThread(it,id,{...m,work},true);else render(true)}
 async function sendAll(){const p=pend();if(!p.length||busy)return;busy=true;hush();calm();render(true);
-// One message for everything: each message starts every thread that listens to this page.
-const g=groups(p),er=newErr(),fwd=x=>{const h=hears(x.o);return h&&h!==x.o.key?h:''},o={key:[...new Set([...g.map(x=>fwd(x)||x.o.key),...er.length?[ME.key]:[]])].join(', '),label:g.map(x=>ownL(x.o)).join('; ')},nd=p.filter(x=>!x.check).length,nc=p.length-nd;
-const code=await tell(`Deciderly: ${[nd&&pl(nd,'decision'),nc&&pl(nc,'question')].filter(Boolean).join(', ')}.\n`+g.map(x=>`[${x.o.key}]${fwd(x)?` ${fwd(x)}: hand this to that thread`:''}\n`+x.p.map(y=>y.check?`- ASK ${y.id}: ${[reqL(y.d).slice(0,300),y.d.work&&'Work: '+y.d.work.slice(0,200)].filter(Boolean).join('. ')}`:`- ${y.id}: ${arr(y.d.choiceLabels).join(', ')||'see note'}${y.d.note?' (note: '+y.d.note.slice(0,80)+')':''}${y.d.issuesText?` (issues: ${y.d.issuesText})`:''}`).join('\n')).join('\n')+(er.length?`\n[${ME.key}]\n- The page recorded ${pl(er.length,'problem')}: read "errors".`:''),'send',o);
-if(!code)for(const[id,e]of er)put0('errors/'+id,{...e,status:'told'});
-let bad=0;if(!code)for(const x of g)for(const y of x.p){try{const{id:mi,...dd}=y.d,v=y.check?{...dd,sentAt:now()}:{...y.d,sent:true,sentAt:now(),owner:x.o.key,ownerLabel:ownL(x.o)},c=y.check?'chat':'decisions',k=y.check?mi:y.id;await put(c+'/'+k,v);D[c][k]=v}catch(e){bad++}}
+// One message when it fits, because each message starts every thread that listens to this page. A message has a size limit, so a long list goes in parts.
+// An item is marked as sent only after the message that names it was received.
+const er=newErr(),fwd=x=>{const h=hears(x.o);return h&&h!==x.o.key?h:''},line=y=>y.check?`- ASK ${y.id}: ${[reqL(y.d).slice(0,300),y.d.work&&'Work: '+y.d.work.slice(0,200)].filter(Boolean).join('. ')}`:`- ${y.id}: ${arr(y.d.choiceLabels).join(', ').slice(0,300)||'see note'}${y.d.note?' (note: '+y.d.note.slice(0,80)+')':''}${y.d.issuesText?` (issues: ${y.d.issuesText})`:''}`;
+const build=(L,e)=>{const g=groups(L),nd=L.filter(x=>!x.check).length,nc=L.length-nd,o={key:[...new Set([...g.map(x=>fwd(x)||x.o.key),...e.length?[ME.key]:[]])].join(', '),label:g.map(x=>ownL(x.o)).join('; ')};
+return{g,o,e,text:`Deciderly: ${[nd&&pl(nd,'decision'),nc&&pl(nc,'question')].filter(Boolean).join(', ')}.\n`+g.map(x=>`[${x.o.key}]${fwd(x)?` ${fwd(x)}: hand this to that thread`:''}\n`+x.p.map(line).join('\n')).join('\n')+(e.length?`\n[${ME.key}]\n- The page recorded ${pl(e.length,'problem')}: read "errors".`:'')}};
+const parts=[];let cur=[];for(const y of groups(p).flatMap(x=>x.p)){const m=build([...cur,y],er);if(cur.length&&(head(m.o)+m.text).length>MAXM){parts.push(cur);cur=[]}cur.push(y)}parts.push(cur);
+let code='',bad=0,n=0;const to=new Set();for(const[i,L]of parts.entries()){const m=build(L,i?[]:er);code=await tell(m.text,'send',m.o);if(code)break;m.g.forEach(x=>to.add(ownL(x.o)));n+=L.length;
+for(const[id,e]of m.e)put0('errors/'+id,{...e,status:'told'});
+for(const x of m.g)for(const y of x.p){try{const{id:mi,...dd}=y.d,v=y.check?{...dd,sentAt:now()}:{...y.d,sent:true,sentAt:now(),owner:x.o.key,ownerLabel:ownL(x.o)},c=y.check?'chat':'decisions',k=y.check?mi:y.id;await put(c+'/'+k,v);D[c][k]=v}catch(e){bad++}}}
 busy=false;const nx=nextG(),adv=S.g&&!code&&S.id==='end'&&!open().some(todo)&&nx;if(adv){toKey(nx.key);S.id=null}render(true);
-code?oops(`Your answers were not sent: ${why(code)}. They are saved here.`,sendAll):say(bad?'Sent, but some items could not be marked as sent.':`Sent to ${o.label}.${adv?' Next: '+ownL(nx.o)+'.':''}`)}
+code?oops(`${n?`${n} of ${p.length} answers were sent. The other ${p.length-n} were not`:'Your answers were not sent'}: ${why(code)}. They are saved here.`,sendAll):say(bad?'Sent, but some items could not be marked as sent.':`Sent to ${[...to].join('; ')}.${adv?' Next: '+ownL(nx.o)+'.':''}`)}
 async function saveLay(){const dr=S.draft,all=dr.id==='*';let n=0;
 try{for(const l of lays().filter(x=>all||x.id===dr.id)){const nb=drafted(l),old=arr(l.blocks);if(nb.join()===old.join())continue;const{id,...base}=l;await put('layouts/'+id,{...base,blocks:nb,rev:(l.rev||1)+1});n++}
 const f=v=>Object.keys(dr.ch).filter(k=>dr.ch[k]===v).map(k=>BLOCKS[k]).join(', '),nm=all?'All views':lays().find(x=>x.id===dr.id).name;
 if(n)await put('layoutlog/'+Date.now(),{layout:all?'all':dr.id,layoutName:nm,change:[f(true)&&'Opens at the start: '+f(true),f(false)&&'Closed at the start: '+f(false)].filter(Boolean).join('. '),by:'You, on the page',at:now()});
 S.draft=null;render(true);say(n?'Saved for every project.':'Nothing to change.')}catch(e){say('The change was not saved in full. Try again.')}}
 async function sendFb(){const it=item(),l=it&&lv(it)?lay(it):null,sc=!l&&S.scope==='layout'?'page':S.scope,nm={layout:l?.name,all:'All views',logic:'The logic',page:'The page'}[sc],t=S.fb.trim(),id=String(Date.now()),x={scope:sc,layout:sc==='layout'?l.id:'',layoutName:nm,itemId:it?.id||'',text:t,status:'waiting',at:now()};$('sendFb').disabled=true;
-try{await put('feedback/'+id,x);S.fb='';$('fb').value='';const c=await tell(`Deciderly: improve ${sc==='layout'?'the layout "'+nm+'"':nm.toLowerCase()}: ${t} (feedback/${id})`,'feedback',ME);say(c?`Saved, but Claude was not told: ${why(c)}. Write “read my Deciderly comments” in the thread.`:'Sent. The page updates by itself when Claude is done.')}catch(e){say('The comment was not saved. Try again.');$('sendFb').disabled=false}}
+try{await put('feedback/'+id,x);S.fb='';$('fb').value='';const c=await tell(`Deciderly: improve ${sc==='layout'?'the layout "'+nm+'"':nm.toLowerCase()}: ${t.slice(0,1200)} (feedback/${id})`,'feedback',ME);say(c?`Saved, but Claude was not told: ${why(c)}. Write “read my Deciderly comments” in the thread.`:'Sent. The page updates by itself when Claude is done.')}catch(e){say('The comment was not saved. Try again.');$('sendFb').disabled=false}}
 function toggle(j){const it=item(),o=it&&opts(it)[j];if(!o)return;const p=picks(it);S.sel[it.id]=p.includes(o.id)?p.filter(x=>x!==o.id):it.multi?[...p,o.id]:[o.id];if(o.id!==it.rec)S.more=true;render(true);if(o.note&&S.sel[it.id].includes(o.id))$('note')?.focus()}
 const shutZ=()=>{const j=S.zs;S.zs=null;render(true);$('z'+j)?.focus()};
 const copy=(m,it)=>navigator.clipboard.writeText(m).then(()=>say('Copied. Paste it in '+ownL(own(it))+'.'),()=>say(`Write this in ${ownL(own(it))}: ${m}`));
