@@ -1,6 +1,6 @@
 # Privacy
 
-Last change: 27 December 2026
+Last change: 28 December 2026
 
 Deciderly is a set of instructions and one web page. The author runs no server and gets no data from you.
 
@@ -18,7 +18,7 @@ Deciderly is a set of instructions and one web page. The author runs no server a
 
 ## How long
 
-The data stays in your artifact until you delete the artifact or ask Claude to delete a question.
+The data stays in your artifact until you delete a question on the page, ask Claude to delete it, or delete the artifact.
 
 ## Age
 
