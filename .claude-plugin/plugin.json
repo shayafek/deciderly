@@ -1,7 +1,7 @@
 {
   "name": "deciderly",
   "displayName": "Deciderly",
-  "version": "1.1.0",
+  "version": "1.2.0",
   "description": "One page for every question Claude has for you. See the options side by side, decide one at a time, and ask Claude for more without leaving the page.",
   "author": { "name": "shayafek", "url": "https://github.com/shayafek" },
   "homepage": "https://github.com/shayafek/deciderly",

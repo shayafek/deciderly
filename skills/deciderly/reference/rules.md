@@ -1,6 +1,6 @@
 # Rules for questions on the page
 
-1. Put a question on this page when the user must decide, approve, answer, test or read something. In the session, give only the link and one line.
+1. Put a question on this page when the user must decide, approve, answer, test or read something. In the session, give only the link and one line. Use the chat only for a quick step in a live exchange. SKILL.md, "When to use the page", has the full rule.
 2. Do not read this page when a conversation starts. Read it only when you add a question or when a page message names your key. Then read only the items that you need.
 3. Each session that puts a question here has its own key, is in guide/listeners, and watches the page. A session whose key is not named in the message does nothing.
 4. Keep it short. The title, summary, question, options and why together have 80 words or less, and a small question has 40 or less. The user can ask for more on the item.

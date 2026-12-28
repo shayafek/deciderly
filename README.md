@@ -13,8 +13,9 @@ When Claude works on more than one project, its questions get lost in long chats
 - **Ask back.** Ask "why not the second option?" or "make another design" on the question. You see each step and the answer there.
 - **Get a second opinion on a ticket.** Critics check the text. You accept, change or skip each suggested fix, and the text updates at once.
 - **Answer any type of question.** Decisions, texts to approve, open questions, tests and reports.
-- **Leave it for later.** Choose this evening, tomorrow or Sunday. The question comes back by itself. Claude can also set a date for a question that is not for now.
+- **Leave it for later.** Choose this evening, tomorrow, Sunday, or any date and time in a calendar. The question comes back by itself. Claude can also set a date for a question that is not for now.
 - **Keep work and personal apart.** Use one page for everything, or a separate page for each space.
+- **Choose what shows.** In Settings, hide a project or a type of question, and set the order of the list.
 - **Delete old questions.** One question, or all open questions of a session.
 - **Send once.** A choice is saved at once, and you can undo it. Your answers go to the Claude session that asked only when you press Send.
 
