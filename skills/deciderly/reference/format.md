@@ -30,9 +30,13 @@ A line "ASK <id>" is a question or work on an item. Write each message as a new 
 
 guide/listeners has one entry for each session: the key as the field name, with {key, project, thread, at}. guide/home {key, project, thread, space} is the session that looks after the page itself: it gets the comments from Improve this page (feedback) and the page errors (errors).
 
+## Versions
+
+guide/version {page (version of the live page), sha256 (hash of the page.html that you published), at, checkedAt (last time that a session looked for a newer plugin)}. guide/update {version, note, at, askedAt} makes the page show the button "Update now". The page writes askedAt when the user presses it. See "Keep Deciderly up to date" in SKILL.md.
+
 ## Settings of the user
 
-guide/prefs {hideProjects [], hideTypes [], order, start, by, at} has the settings of the user. Only the user changes them, on the page. Write a question for a hidden project or type as usual: the user can show it again.
+guide/prefs {hideProjects [], hideTypes [], order, start, update (empty = the page updates by itself, ask = ask first), by, at} has the settings of the user. Only the user changes them, on the page. Write a question for a hidden project or type as usual: the user can show it again.
 
 ## Projects and milestones
 

@@ -1,6 +1,6 @@
 # Privacy
 
-Last change: 28 December 2026
+Last change: 29 December 2026
 
 Deciderly is a set of instructions and one web page. The author runs no server and gets no data from you.
 
@@ -14,6 +14,7 @@ Deciderly is a set of instructions and one web page. The author runs no server a
 
 - Claude (Anthropic) processes the questions and your messages, in your own account and under your agreement with Anthropic.
 - Google Fonts gets a normal font request from your browser, with your IP address.
+- GitHub gets a normal request at most one time in 7 days, when Claude checks if there is a new version. It sends no data about you or your questions.
 - The author gets nothing. The demo page sends and saves nothing.
 
 ## How long

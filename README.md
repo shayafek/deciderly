@@ -38,6 +38,17 @@ Then start a session and write:
 
 Claude asks if you want one page or separate pages, for example Work and Personal. Then it makes your own private copy and gives you the link.
 
+## Get new versions
+
+Turn this on one time, and new versions come by themselves:
+
+1. In Claude Code, write `/plugin`, open **Marketplaces**, select `deciderly` and turn on auto-update.
+2. Your page follows by itself: when Claude uses the new plugin, it updates the page and tells you what is new. If you prefer a question first, select **Ask me first** in Settings on the page.
+
+Your link, questions and answers stay the same. If you changed the page yourself, Claude always asks first.
+
+To update one time by hand: `claude plugin update deciderly@deciderly`. Then write `Update my Deciderly page`. Do this one time if your page is older than 1.5.0.
+
 ## Examples
 
 Write these in a Claude session:

@@ -57,9 +57,10 @@ Use the artifact tools that this session has. The names can differ: one tool pub
 
 5. Write the database: `guide/agent` and `guide/listeners` from `guide.json`, and one `layouts/<id>` document for each entry of `layouts.json`.
 6. Do the steps in "Join a page".
-7. Write `guide/home`: `{key, project, thread, space}` for this session. `space` is the name of the space, for example `Work`. Leave it out if there is only one page.
+7. Write `guide/version`: `{page, sha256, at}`, with the version and the hash of the page that you published. Write `guide/home`: `{key, project, thread, space}` for this session. `space` is the name of the space, for example `Work`. Leave it out if there is only one page.
 8. Add one first question of the type `info` that says the page is ready, and give the user the link.
 9. Tell the user to keep the page private. The questions can contain private information.
+10. Tell the user how to get new versions by themselves, one time: in Claude Code, `/plugin`, Marketplaces, `deciderly`, turn on auto-update. The page then updates by itself. The user can change that in Settings, "New versions".
 
 ## Join a page
 
@@ -99,9 +100,28 @@ The page sends one comment that starts with `FOR:` and names one or more keys.
 
 The user can delete a question on the page, or all open questions of one session. If the user asks you to delete questions, for example after a rewind, delete the `items` documents of your key that the user names, with their `decisions` and `chat` documents. Never delete questions of another key.
 
+## Keep Deciderly up to date
+
+Do this check when you join a page and when you add a question, one time in a session. The goal: every user has the newest plugin and the newest page.
+
+1. Read the version of the installed plugin in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`. If that path does not work, look for `.claude-plugin/plugin.json` two folders above this file. Read the version of the page in `guide/version`. If the document does not exist, the page is older than 1.5.0.
+2. **The plugin is newer than the page.** Read `guide/prefs`. If `update` is `ask`, write `guide/update`: `{version, note, at}`. `note` says in one sentence what is new. The page then shows the button "Update now". If `update` is not `ask`, do "Update an old page" now, and tell the user in one line what is new.
+3. **The page is newer than the plugin.** Do not change the page. The installed plugin is old: do step 5.
+4. **Is there a newer plugin?** Do this only if `guide/version` has no `checkedAt` or it is more than 7 days old, and only if this session can read the web. Read `https://raw.githubusercontent.com/shayafek/deciderly/main/.claude-plugin/plugin.json`. Send no data about the user. Write the time in `checkedAt`. If you cannot read it, go on without a message.
+5. If a newer plugin exists, tell the user one time, with the two ways to get it. In Claude Code: `/plugin`, Marketplaces, `deciderly`, turn on auto-update. This is needed one time only, and later versions then come by themselves. For this version only: `claude plugin update deciderly@deciderly`. Do not run a command or change a setting without the yes of the user.
+
+If a message from the page says `UPDATE the page`, the user pressed the button. That is the yes for "Update an old page".
+
 ## Update an old page
 
-If the user asks for the new version, read the old page first. If it has no changes of the user, declare the capabilities of step 4 in "Set up" again, because a new version can need more of them, and publish a copy of `page.html` as a new version of the same artifact. If it has changes, tell the user which changes the update removes, and ask first. The questions and answers stay in the database. A page older than 1.4.0 has no projects: add your own project as in "Join a page".
+1. Read the page that is live now. Compare it with the released page of its version: the hash in `guide/version`, or `page.html` of that version. A page without `guide/version` has no hash: look for changes that the user or a session made on purpose.
+2. If the page has changes of the user, or if you are not sure, tell the user which changes the update removes, and ask first.
+3. Compare the capabilities of the page with step 4 in "Set up". If the new version needs more, tell the user which ones and ask first. Then declare them again.
+4. Publish a copy of `page.html` as a new version of the same artifact. Do not make a new artifact: the link stays the same, and the questions and answers stay in the database.
+5. Write `guide/version`: `{page, sha256, at, checkedAt}`, with the version and the hash of the file that you published. Delete `guide/update`.
+6. If the update fails, write the reason in `errors` and tell the user. The old version stays live.
+
+A page older than 1.4.0 has no projects: add your own project as in "Join a page".
 
 ## Improve the page
 
