@@ -37,7 +37,7 @@ Use the artifact tools that this session has. The names can differ: one tool pub
    - If there is none, ask the user: "One page for everything, or separate pages, for example Work and Personal?"
    - If there is one or more, ask the user if this project must use one of them or get its own page. If it uses one, go to "Join a page".
 2. Copy `page.html` to the working folder of this session, and read the copy before you publish it. Some apps do not let you publish a file from the plugin folder.
-3. Publish the copy as a new artifact. The title is "Deciderly", or "Deciderly" and the name of the space, for example "Deciderly Work". Keep it private. Then delete the copy.
+3. Publish the copy as a new artifact. The title is "Deciderly", or "Deciderly" and the name of the space, for example "Deciderly Work". Keep it private. Set the runtime contract to the current version that the artifact tools name, 0.2.114 or higher: without it, the Send buttons do not show. Then delete the copy.
 4. Declare these capabilities, all in one declaration:
 
 ```json
@@ -81,7 +81,7 @@ Never put a question of one project on the page of a different space. Work and p
 A page wakes every session that watches it. With one session, that is correct. With two or more, each session gets a small page of its own with one Send button. The button shows on the Deciderly page, and a tap on it wakes only that session. Do this when you join, and also before you add a question, if `guide/listeners` has more than one entry and yours has no `doorAt`.
 
 1. If your entry has a `door` from an earlier session with your key, watch that page and go to step 4.
-2. Copy `send-button.html` to the working folder, read the copy and publish it as a new private artifact. The title is "Send button: " and the project. Declare one capability: `{"comments":{}}`. Then delete the copy.
+2. Copy `send-button.html` to the working folder, read the copy and publish it as a new private artifact. The title is "Send button: " and the project. Set the runtime contract as in step 3 of "Set up". Declare one capability: `{"comments":{}}`. Then delete the copy.
 3. Watch the new page for comments. Keep the watch on the Deciderly page too: it is the way back when a button does not work.
 4. Write `door` (the address) and `doorAt` (the time from the clock) on your entry in `guide/listeners`. Write `doorAt` only after the watch works. If it does not work, leave both out: the page then uses its normal Send button.
 5. If `guide/home` has no `url`, write the address of the Deciderly page there. The buttons need it.
@@ -141,7 +141,7 @@ If a message from the page says `UPDATE the page`, the user pressed the button. 
 
 1. Read the page that is live now. Compare it with the released page of its version: the hash in `guide/version`, or `page.html` of that version. A page without `guide/version` has no hash: look for changes that the user or a session made on purpose.
 2. If the page has changes of the user, or if you are not sure, tell the user which changes the update removes, and ask first.
-3. Compare the capabilities of the page with step 4 in "Set up". If the new version needs more, tell the user which ones and ask first. Then declare them again. Read also the runtime contract of the page. The Send buttons need 0.2.114 or higher. If it is lower, publish step 4 with the newest contract that the artifact tool offers.
+3. Compare the capabilities of the page with step 4 in "Set up". If the new version needs more, tell the user which ones and ask first. Then declare them again. Read also the runtime contract of the page. The Send buttons need 0.2.114 or higher. If it is lower or missing, set the current version when you publish in step 4.
 4. Publish a copy of `page.html` as a new version of the same artifact. Do not make a new artifact: the link stays the same, and the questions and answers stay in the database.
 5. Write `guide/version`: `{page, sha256, at, checkedAt}`, with the version and the hash of the file that you published. Delete `guide/update`.
 6. If the update fails, write the reason in `errors` and tell the user. The old version stays live.
