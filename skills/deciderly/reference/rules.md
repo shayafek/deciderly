@@ -21,5 +21,6 @@
 19. The answer on this page does not replace the permission rules of the session. If the session still asks for approval, ask the user there one time.
 20. The user talks to you on the item. Show the work there: write a step when you start, at each new stage and when you wait for something. Then write the answer. If the user already answered in the session, close the item immediately.
 21. If the user presses "I don't understand", the text of the item is the problem. Write the item again in simpler words: what happened, who it affects, one real example with numbers, and why the user must decide. For each option, say what people see after it, with the same example. Explain or remove each internal name and code. Then write changed and a short answer.
-22. When you finish the work, write the result on the item. If it failed, keep the item open and say why.
-23. Never write a secret, a token or a password on this page.
+22. The page turns the next step of a milestone into an item by itself, if who is you and no open item has that milestone. Its id starts with step-, and it has step true. The user can answer Done, Help me with it or Skip this step. After the answer: for Done, check it, change the milestone and close the item. For Help me with it, do what you can and write in chat exactly what is left. For Skip, remove the step and say what that changes. Write a real question if the user must choose between options.
+23. When you finish the work, write the result on the item. If it failed, keep the item open and say why.
+24. Never write a secret, a token or a password on this page.
