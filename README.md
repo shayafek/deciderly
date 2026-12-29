@@ -4,10 +4,12 @@ One page for every question Claude has for you.
 
 When Claude works on more than one project, its questions get lost in long chats. Deciderly puts them on one private page. You see one question at a time, with the options side by side, what Claude suggests and how sure it is.
 
-![The first screen of Deciderly with eight example questions](docs/home.png)
+![The first screen of Deciderly with three example projects and their milestones](docs/home.png)
 
 ## What you can do
 
+- **See all projects first.** The first screen shows each project, its milestones and what waits for you, with the longest wait first. Tap a project to see its questions. If you want only the questions, choose that in Settings.
+- **Know who is next.** Each milestone says if the next step is yours or Claude's.
 - **Decide fast.** Compare the options in a table, or accept the suggestion with one key.
 - **Say "I don't understand".** One button, and Claude writes the question again in simpler words, with an example.
 - **Ask back.** Ask "why not the second option?" or "make another design" on the question. You see each step and the answer there.
@@ -58,6 +60,7 @@ More in [PRIVACY.md](PRIVACY.md).
 
 ## Limits
 
+- Claude updates the milestones when a session finishes a stage. The questions and the waiting times are always current.
 - An answer reaches Claude only while a session listens to the page. If none listens, the page tells you and keeps your answer.
 - Tested in Claude Code. Other Claude apps can differ.
 
