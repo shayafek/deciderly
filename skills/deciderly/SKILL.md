@@ -57,9 +57,10 @@ Use the artifact tools that this session has. The names can differ: one tool pub
 
 5. Write the database: `guide/agent` and `guide/listeners` from `guide.json`, and one `layouts/<id>` document for each entry of `layouts.json`.
 6. Do the steps in "Join a page".
-7. Write `guide/home`: `{key, project, thread, space}` for this session. `space` is the name of the space, for example `Work`. Leave it out if there is only one page.
+7. Write `guide/version`: `{page, sha256, at}`, with the version and the hash of the page that you published. Write `guide/home`: `{key, project, thread, space}` for this session. `space` is the name of the space, for example `Work`. Leave it out if there is only one page.
 8. Add one first question of the type `info` that says the page is ready, and give the user the link.
 9. Tell the user to keep the page private. The questions can contain private information.
+10. Tell the user how to get new versions by themselves, one time: in Claude Code, `/plugin`, Marketplaces, `deciderly`, turn on auto-update. The page then updates by itself. The user can change that in Settings, "New versions".
 
 ## Join a page
 
@@ -75,15 +76,22 @@ Never put a question of one project on the page of a different space. Work and p
 
 ## Keep the milestones true
 
-The first screen of the page shows each project with its milestones. The page counts the questions and the waiting time by itself. Change your milestone only when a stage ends or when the next step changes. Write who does the next step: `you` for the user, `claude` for you. The user sees "Waits for you" only if that is true.
+The first screen of the page shows each project with its milestones. The page counts the questions and the waiting time by itself. Change your milestone only when a stage ends or when the next step changes. Write who does the next step: `you` for the user, `claude` for you. The user sees "Waits for you" only if that is true. Write the time in `at` each time you check the milestones, also if nothing changed.
+
+The page helps you: with each answer it sends the line `MILESTONES <project id>`. Do the work, then check the milestones of that project. If work went on and `at` is more than a day older, the page tells the user that the milestones can be old, and the user can ask you to check them.
 
 ## Ask a question
 
 1. If this session did not join the page, do the steps in "Join a page" first.
-2. Read `reference/rules.md` and `reference/format.md`.
+2. Read `reference/rules.md` and `reference/format.md`. Read `guide/prefs` one time in a session: the user chooses there which questions come to the page.
 3. Write the question as an `items/<id>` document. Count the words: 80 or less, and 40 or less for a small question.
 4. If the question is for a later date, write `showFrom`.
 5. Give the user the page address with `#` and your key, and one line about the question. For an urgent question, use the link of that question as the last message, and then send one alert to the phone if the session can do that.
+
+## When the user asks for a decision
+
+- **In the chat:** "Put this on Deciderly". Write the question from what you just discussed, with the options and your suggestion.
+- **On the page:** the button "New decision". The message has a line that starts with `new-` and says "Prepare this decision". Look at the project. Then write the options, your suggestion and the reason on that item, and keep the title of the user. Then delete its `decisions` document, so that the question is open for the user again.
 
 ## When the page sends a message
 
@@ -99,9 +107,28 @@ The page sends one comment that starts with `FOR:` and names one or more keys.
 
 The user can delete a question on the page, or all open questions of one session. If the user asks you to delete questions, for example after a rewind, delete the `items` documents of your key that the user names, with their `decisions` and `chat` documents. Never delete questions of another key.
 
+## Keep Deciderly up to date
+
+Do this check when you join a page and when you add a question, one time in a session. The goal: every user has the newest plugin and the newest page.
+
+1. Read the version of the installed plugin in `${CLAUDE_PLUGIN_ROOT}/.claude-plugin/plugin.json`. If that path does not work, look for `.claude-plugin/plugin.json` two folders above this file. Read the version of the page in `guide/version`. If the document does not exist, the page is older than 1.5.0.
+2. **The plugin is newer than the page.** Read `guide/prefs`. If `update` is `ask`, write `guide/update`: `{version, note, at}`. `note` says in one sentence what is new. The page then shows the button "Update now". If `update` is not `ask`, do "Update an old page" now, and tell the user in one line what is new.
+3. **The page is newer than the plugin.** Do not change the page. The installed plugin is old: do step 5.
+4. **Is there a newer plugin?** Do this only if `guide/version` has no `checkedAt` or it is more than 7 days old, and only if this session can read the web. Read `https://raw.githubusercontent.com/shayafek/deciderly/main/.claude-plugin/plugin.json`. Send no data about the user. Write the time in `checkedAt`. If you cannot read it, go on without a message.
+5. If a newer plugin exists, tell the user one time, with the two ways to get it. In Claude Code: `/plugin`, Marketplaces, `deciderly`, turn on auto-update. This is needed one time only, and later versions then come by themselves. For this version only: `claude plugin update deciderly@deciderly`. Do not run a command or change a setting without the yes of the user.
+
+If a message from the page says `UPDATE the page`, the user pressed the button. That is the yes for "Update an old page".
+
 ## Update an old page
 
-If the user asks for the new version, read the old page first. If it has no changes of the user, declare the capabilities of step 4 in "Set up" again, because a new version can need more of them, and publish a copy of `page.html` as a new version of the same artifact. If it has changes, tell the user which changes the update removes, and ask first. The questions and answers stay in the database. A page older than 1.4.0 has no projects: add your own project as in "Join a page".
+1. Read the page that is live now. Compare it with the released page of its version: the hash in `guide/version`, or `page.html` of that version. A page without `guide/version` has no hash: look for changes that the user or a session made on purpose.
+2. If the page has changes of the user, or if you are not sure, tell the user which changes the update removes, and ask first.
+3. Compare the capabilities of the page with step 4 in "Set up". If the new version needs more, tell the user which ones and ask first. Then declare them again.
+4. Publish a copy of `page.html` as a new version of the same artifact. Do not make a new artifact: the link stays the same, and the questions and answers stay in the database.
+5. Write `guide/version`: `{page, sha256, at, checkedAt}`, with the version and the hash of the file that you published. Delete `guide/update`.
+6. If the update fails, write the reason in `errors` and tell the user. The old version stays live.
+
+A page older than 1.4.0 has no projects: add your own project as in "Join a page".
 
 ## Improve the page
 
@@ -118,3 +145,4 @@ The user can write a comment in "Improve this page". It arrives as a `feedback` 
 
 - An answer reaches Claude only while a session listens to the page. If no session listens, the page says so and keeps the answer.
 - The quick answers on the page use the user's own Claude usage.
+- If Claude asks decisions only in the chat again and again, tell the user about the optional plugin `deciderly-hooks` in the README. Install it only after the user says yes.

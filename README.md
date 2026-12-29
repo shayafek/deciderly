@@ -6,10 +6,15 @@ When Claude works on more than one project, its questions get lost in long chats
 
 ![The first screen of Deciderly with three example projects and their milestones](docs/home.png)
 
+![A project with its milestones and questions](docs/project.png)
+
 ## What you can do
 
-- **See all projects first.** The first screen shows each project, its milestones and what waits for you, with the longest wait first. Tap a project to see its questions. If you want only the questions, choose that in Settings.
-- **Know who is next.** Each milestone says if the next step is yours or Claude's.
+- **See all projects first.** The first screen has one line for each project: how far it is, what waits for you and for how long. Open a project to see its milestones and questions, and press Start to answer them one by one. The numbers on top count all projects: what needs you, what is urgent, what waits for 3 days or more, what is in progress. Press a number to see only that.
+- **See what is new.** The page remembers your last visit and lists the new questions, answers, milestones and finished work since then.
+- **See since when.** Each question shows how long it waits and the exact time.
+- **Trust the milestones.** Each answer also asks Claude to check the milestones of that project. If they can be old, the page says so, and one button asks Claude to check.
+- **Know who is next.** Each milestone says if the next step is yours or Claude's. A step that only you can do opens as a question, and you answer it on the page.
 - **Decide fast.** Compare the options in a table, or accept the suggestion with one key.
 - **Say "I don't understand".** One button, and Claude writes the question again in simpler words, with an example.
 - **Ask back.** Ask "why not the second option?" or "make another design" on the question. You see each step and the answer there.
@@ -17,7 +22,8 @@ When Claude works on more than one project, its questions get lost in long chats
 - **Answer any type of question.** Decisions, texts to approve, open questions, tests and reports.
 - **Leave it for later.** Choose this evening, tomorrow, Sunday, or any date and time in a calendar. The question comes back by itself. Claude can also set a date for a question that is not for now.
 - **Keep work and personal apart.** Use one page for everything, or a separate page for each space.
-- **Choose what shows.** In Settings, hide a project or a type of question, and set the order of the list.
+- **Ask for a decision yourself.** Press New decision and write what you must decide. Claude prepares the options and a suggestion. In a session, write `Put this on Deciderly`.
+- **Choose what comes here.** In Settings, choose which types of question Claude puts on the page and which stay in the chat. Add your own rule, for example "Always ask me here about money". You can also hide a project.
 - **Delete old questions.** One question, or all open questions of a session.
 - **Send once.** A choice is saved at once, and you can undo it. Your answers go to the Claude session that asked only when you press Send. Press Send now to send one answer at once.
 
@@ -38,6 +44,39 @@ Then start a session and write:
 
 Claude asks if you want one page or separate pages, for example Work and Personal. Then it makes your own private copy and gives you the link.
 
+## Get new versions
+
+Turn this on one time, and new versions come by themselves:
+
+1. In Claude Code, write `/plugin`, open **Marketplaces**, select `deciderly` and turn on auto-update.
+2. Your page follows by itself: when Claude uses the new plugin, it updates the page and tells you what is new. If you prefer a question first, select **Ask me first** in Settings on the page.
+
+Your link, questions and answers stay the same. If you changed the page yourself, Claude always asks first.
+
+To update one time by hand: `claude plugin update deciderly@deciderly`. Then write `Update my Deciderly page`. Do this one time if your page is older than 1.5.0.
+
+## Optional: reminders (beta)
+
+Deciderly itself runs no code on your computer. If Claude still asks decisions only in the chat, add the small second plugin, only in the projects where you want it:
+
+```
+claude plugin install deciderly-hooks@deciderly --scope project
+```
+
+It has two hooks, and this is all that they do:
+
+| When | What runs | What it does |
+|---|---|---|
+| After Claude compacts a long conversation | One `echo` command with a fixed text | Reminds Claude of the page and its open questions |
+| When Claude ends a turn | One question to a small Claude model | Reads Claude's last message. If a real decision is only in the chat, Claude puts it on the page. Quick questions stay in the chat |
+
+- **Cost:** the second hook uses a little of your Claude usage at the end of each turn.
+- **Privacy:** Claude's last message goes to Claude with your own account. Nothing goes to another place.
+- **If a hook fails**, Claude Code shows a notice and goes on.
+- **Tested so far:** the reminder command prints its text on Windows and Linux. A real compaction and the check at the end of a turn are not tested in a real session yet. Tell us what you see in [#8](https://github.com/shayafek/deciderly/issues/8) and [#9](https://github.com/shayafek/deciderly/issues/9).
+- **Windows without Git Bash:** Claude Code runs the reminder in PowerShell and can show a warning about that. The reminder still works.
+- **To remove it:** `claude plugin uninstall deciderly-hooks@deciderly --scope project`.
+
 ## Examples
 
 Write these in a Claude session:
@@ -45,8 +84,9 @@ Write these in a Claude session:
 1. `Set up Deciderly` makes your page, one time.
 2. `Compare three ways to add sign-in to this app and put the decision on Deciderly` gives you a question with the options side by side.
 3. `Write a ticket for the export button, do a critic review and put it on Deciderly` gives you the ticket with suggested fixes to accept, change or skip.
-4. `Put every open question from this session on Deciderly` moves all open questions to the page.
-5. `Ask me this on Deciderly next Monday` keeps the question under Later until that day.
+4. `Put this on Deciderly` makes a decision from what you just discussed.
+5. `Put every open question from this session on Deciderly` moves all open questions to the page.
+6. `Ask me this on Deciderly next Monday` keeps the question under Later until that day.
 
 ## Your data
 
@@ -60,7 +100,7 @@ More in [PRIVACY.md](PRIVACY.md).
 
 ## Limits
 
-- Claude updates the milestones when a session finishes a stage. The questions and the waiting times are always current.
+- Claude updates the milestones, at the end of a stage and after your answers. If work goes on in a session that writes nothing to the page, the page cannot see it. The questions and the waiting times are always current.
 - An answer reaches Claude only while a session listens to the page. If none listens, the page tells you and keeps your answer.
 - Tested in Claude Code. Other Claude apps can differ.
 
@@ -79,6 +119,10 @@ More in [PRIVACY.md](PRIVACY.md).
 ## Demo
 
 [Try the demo](https://claude.ai/artifact/WKYyXQojhe3KfgvGRHK8sa), or open `demo/index.html` in a browser. It has example questions and a pretend Claude. It saves and sends nothing.
+
+## Work on it with us
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start, so that nobody does the same task twice.
 
 ## Help and feedback
 
