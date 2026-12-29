@@ -25,7 +25,6 @@ The files are beside this file. In a plugin, the folder is `${CLAUDE_PLUGIN_ROOT
 | `reference/format.md` | The fields of each document in the page database |
 | `reference/critic-review.md` | How to review a ticket before the user sees it |
 | `assets/page.html` | The page. Publish a copy of it, with no changes |
-| `assets/send-button.html` | The Send button of one session. Publish a copy of it, with no changes |
 | `assets/guide.json` | The buttons of the page. It becomes `guide/agent` and `guide/listeners` |
 | `assets/layouts.json` | The five views. Each entry becomes `layouts/<id>` |
 
@@ -37,7 +36,7 @@ Use the artifact tools that this session has. The names can differ: one tool pub
    - If there is none, ask the user: "One page for everything, or separate pages, for example Work and Personal?"
    - If there is one or more, ask the user if this project must use one of them or get its own page. If it uses one, go to "Join a page".
 2. Copy `page.html` to the working folder of this session, and read the copy before you publish it. Some apps do not let you publish a file from the plugin folder.
-3. Publish the copy as a new artifact. The title is "Deciderly", or "Deciderly" and the name of the space, for example "Deciderly Work". Keep it private. Set the runtime contract to the current version that the artifact tools name, 0.2.114 or higher: without it, the Send buttons do not show. Then delete the copy.
+3. Publish the copy as a new artifact. The title is "Deciderly", or "Deciderly" and the name of the space, for example "Deciderly Work". Keep it private. Then delete the copy.
 4. Declare these capabilities, all in one declaration:
 
 ```json
@@ -72,21 +71,8 @@ Every session that puts a question on a page does this one time, before its firs
 3. Write your entry in `guide/listeners`: the key as the field name, with `{key, project, thread, at}`. Do not change the other entries. If this session runs on a computer and Remote Control is on, use its address as `url` of the owner on your questions. The user can then open the session on the phone.
 4. Look for the project in `projects`. If it is not there, add it with its milestones, as `reference/format.md` says in "Projects and milestones". If you do not know the milestones, leave the list empty. Do not guess them.
 5. Watch the artifact for comments. If the session has no tool for it, tell the user: "I cannot see when you send your answers. Write `Read my answers on Deciderly` here after you press Send."
-6. If `guide/listeners` has more than one entry, do the steps in "Get your own Send button".
 
 Never put a question of one project on the page of a different space. Work and personal questions stay apart.
-
-## Get your own Send button
-
-A page wakes every session that watches it. With one session, that is correct. With two or more, each session gets a small page of its own with one Send button. The button shows on the Deciderly page, and a tap on it wakes only that session. Do this when you join, and also before you add a question, if `guide/listeners` has more than one entry and yours has no `doorAt`.
-
-1. If your entry has a `door` from an earlier session with your key, watch that page and go to step 4.
-2. Copy `send-button.html` to the working folder, read the copy and publish it as a new private artifact. The title is "Send button: " and the project. Set the runtime contract as in step 3 of "Set up". Declare one capability: `{"comments":{}}`. Then delete the copy.
-3. Watch the new page for comments. Keep the watch on the Deciderly page too: it is the way back when a button does not work.
-4. Write `door` (the address) and `doorAt` (the time from the clock) on your entry in `guide/listeners`. Write `doorAt` only after the watch works. If it does not work, leave both out: the page then uses its normal Send button.
-5. If `guide/home` has no `url`, write the address of the Deciderly page there. The buttons need it.
-
-A message from your button is a message from the user on the Deciderly page. The first line has the address of that page. Do the work there, not on the button page.
 
 ## Keep the milestones true
 
@@ -113,7 +99,7 @@ The button "New request", then "Do a task". The message has a line that starts w
 
 ## When the page sends a message
 
-The page, or your Send button, sends one comment that starts with `FOR:` and names one or more keys.
+The page sends one comment that starts with `FOR:` and names one or more keys.
 
 1. If your key is not there, do nothing.
 2. Read only the named items, with their `decisions` or `chat` documents.
@@ -141,11 +127,10 @@ If a message from the page says `UPDATE the page`, the user pressed the button. 
 
 1. Read the page that is live now. Compare it with the released page of its version: the hash in `guide/version`, or `page.html` of that version. A page without `guide/version` has no hash: look for changes that the user or a session made on purpose.
 2. If the page has changes of the user, or if you are not sure, tell the user which changes the update removes, and ask first.
-3. Compare the capabilities of the page with step 4 in "Set up". If the new version needs more, tell the user which ones and ask first. Then declare them again. Read also the runtime contract of the page. The Send buttons need 0.2.114 or higher. If it is lower or missing, set the current version when you publish in step 4.
+3. Compare the capabilities of the page with step 4 in "Set up". If the new version needs more, tell the user which ones and ask first. Then declare them again.
 4. Publish a copy of `page.html` as a new version of the same artifact. Do not make a new artifact: the link stays the same, and the questions and answers stay in the database.
 5. Write `guide/version`: `{page, sha256, at, checkedAt}`, with the version and the hash of the file that you published. Delete `guide/update`.
 6. If the update fails, write the reason in `errors` and tell the user. The old version stays live.
-7. If `guide/listeners` has more than one entry, do "Get your own Send button" for this session. The other sessions do it for themselves.
 
 A page older than 1.4.0 has no projects: add your own project as in "Join a page".
 

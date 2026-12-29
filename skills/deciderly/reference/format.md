@@ -28,7 +28,7 @@ A line "ASK <id>" is a question or work on an item. Write each message as a new 
 
 ## Listeners
 
-guide/listeners has one entry for each session: the key as the field name, with {key, project, thread, at, door, doorAt}. door is the address of the Send button of this session, and doorAt is the time when the session started to watch it. The page shows the button only if doorAt is there and more than one session listens. guide/home {key, project, thread, space, url (the address of this page)} is the session that looks after the page itself: it gets the comments from Improve this page (feedback) and the page errors (errors).
+guide/listeners has one entry for each session: the key as the field name, with {key, project, thread, at}. guide/home {key, project, thread, space, url (the address of this page)} is the session that looks after the page itself: it gets the comments from Improve this page (feedback) and the page errors (errors).
 
 ## Versions
 

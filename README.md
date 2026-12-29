@@ -23,7 +23,6 @@ When Claude works on more than one project, its questions get lost in long chats
 - **Leave it for later.** Choose this evening, tomorrow, Sunday, or any date and time in a calendar. The question comes back by itself. Claude can also set a date for a question that is not for now.
 - **Keep work and personal apart.** Use one page for everything, or a separate page for each space.
 - **Ask for something yourself.** Press New request. Ask Claude to prepare a decision, with the options and a suggestion, or give Claude a task. Claude asks you first before it sends, deletes, buys or publishes something. In a session, write `Put this on Deciderly`.
-- **Wake only one project.** With more than one session, each project has its own Send button, and only that project starts.
 - **Choose what comes here.** In Settings, choose which types of question Claude puts on the page and which stay in the chat. Add your own rule, for example "Always ask me here about money". You can also hide a project.
 - **Delete old questions.** One question, or all open questions of a session.
 - **Send once.** A choice is saved at once, and you can undo it. Your answers go to the Claude session that asked only when you press Send. Press Send now to send one answer at once.
@@ -55,8 +54,6 @@ Turn this on one time, and new versions come by themselves:
 Your link, questions and answers stay the same. If you changed the page yourself, Claude always asks first.
 
 To update one time by hand: `claude plugin update deciderly@deciderly`. Then write `Update my Deciderly page`. Do this one time if your page is older than 1.5.0.
-
-From 1.6.0, each session makes its own Send button when more than one session uses the page. These are small private artifacts with the name "Send button: " and the project.
 
 ## Optional: reminders (beta)
 
