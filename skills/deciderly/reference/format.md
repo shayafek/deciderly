@@ -32,8 +32,16 @@ guide/listeners has one entry for each session: the key as the field name, with 
 
 ## Settings of the user
 
-guide/prefs {hideProjects [], hideTypes [], order, by, at} has the settings of the user. Only the user changes them, on the page. Write a question for a hidden project or type as usual: the user can show it again.
+guide/prefs {hideProjects [], hideTypes [], order, start, by, at} has the settings of the user. Only the user changes them, on the page. Write a question for a hidden project or type as usual: the user can show it again.
+
+## Projects and milestones
+
+projects/<id>: name (the same text as project on your items, because the page joins them by name), order, at (time of this change, from the clock), url (its claude.ai address, if it has one), milestones [{id, name, next (one short sentence), who you|claude (who does the next step), since (ISO time when it started to wait for the user), done, total, unit (for example steps finished), proof (link to the result)}]. done, total and unit make the progress bar. Leave them out if you do not count. An item can have milestone (the id), and the page then shows the question under that milestone. Seven milestones or fewer. Read the document again before you change it, and never change the project of another session.
+
+## Sessions and updates
+
+Optional. threads/<key>: one document for a session that works on a milestone: {project (id), milestone (id), title, url, state ok|you|bad|done, lastAt, since, outcome (one sentence), needs (what the user must do in the session, not a question that is on the page)}. bad means that a problem stopped it. meta/status {at, ok, error, refresh} is only for a scheduled update: refresh is daily, and the page warns when the update did not run or when ok is false.
 
 ## Links
 
-Page address + # + your key opens your items. # + item id opens one item. No # opens the full list.
+Page address + # + your key opens your items. # + item id opens one item. No # opens the first screen: the projects, or the questions if the user chose that in Settings.

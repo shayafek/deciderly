@@ -48,7 +48,11 @@ Use the artifact tools that this session has. The names can differ: one tool pub
 {"path":"feedback","read":"owner","write":"owner"},
 {"path":"layoutlog","read":"owner","write":"owner"},
 {"path":"errors","read":"owner","write":"owner"},
-{"path":"guide","read":"owner","write":"owner"}]}}
+{"path":"guide","read":"owner","write":"owner"},
+{"path":"projects","read":"owner","write":"owner"},
+{"path":"threads","read":"owner","write":"owner"},
+{"path":"feeds","read":"owner","write":"owner"},
+{"path":"meta","read":"owner","write":"owner"}]}}
 ```
 
 5. Write the database: `guide/agent` and `guide/listeners` from `guide.json`, and one `layouts/<id>` document for each entry of `layouts.json`.
@@ -64,9 +68,14 @@ Every session that puts a question on a page does this one time, before its firs
 1. Find the page. If the user has one Deciderly page, use it. If the user has more, use the page that has this project in `guide/listeners`. If no page has it, ask the user which page this project uses.
 2. Read `guide/listeners`. Choose a key: a short word for the project, for example `shop`. If a different session has that key, add a number, for example `shop-2`. If this session continues the work of a session that ended, take its key.
 3. Write your entry in `guide/listeners`: the key as the field name, with `{key, project, thread, at}`. Do not change the other entries.
-4. Watch the artifact for comments. If the session has no tool for it, tell the user: "I cannot see when you send your answers. Write `Read my answers on Deciderly` here after you press Send."
+4. Look for the project in `projects`. If it is not there, add it with its milestones, as `reference/format.md` says in "Projects and milestones". If you do not know the milestones, leave the list empty. Do not guess them.
+5. Watch the artifact for comments. If the session has no tool for it, tell the user: "I cannot see when you send your answers. Write `Read my answers on Deciderly` here after you press Send."
 
 Never put a question of one project on the page of a different space. Work and personal questions stay apart.
+
+## Keep the milestones true
+
+The first screen of the page shows each project with its milestones. The page counts the questions and the waiting time by itself. Change your milestone only when a stage ends or when the next step changes. Write who does the next step: `you` for the user, `claude` for you. The user sees "Waits for you" only if that is true.
 
 ## Ask a question
 
@@ -74,7 +83,7 @@ Never put a question of one project on the page of a different space. Work and p
 2. Read `reference/rules.md` and `reference/format.md`.
 3. Write the question as an `items/<id>` document. Count the words: 80 or less, and 40 or less for a small question.
 4. If the question is for a later date, write `showFrom`.
-5. Give the user the page address with `#` and your key, and one line about the question.
+5. Give the user the page address with `#` and your key, and one line about the question. For an urgent question, use the link of that question as the last message, and then send one alert to the phone if the session can do that.
 
 ## When the page sends a message
 
@@ -92,7 +101,7 @@ The user can delete a question on the page, or all open questions of one session
 
 ## Update an old page
 
-If the user asks for the new version, read the old page first. If it has no changes of the user, publish a copy of `page.html` as a new version of the same artifact. If it has changes, tell the user which changes the update removes, and ask first. The questions and answers stay in the database.
+If the user asks for the new version, read the old page first. If it has no changes of the user, declare the capabilities of step 4 in "Set up" again, because a new version can need more of them, and publish a copy of `page.html` as a new version of the same artifact. If it has changes, tell the user which changes the update removes, and ask first. The questions and answers stay in the database. A page older than 1.4.0 has no projects: add your own project as in "Join a page".
 
 ## Improve the page
 
