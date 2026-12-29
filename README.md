@@ -55,7 +55,7 @@ Your link, questions and answers stay the same. If you changed the page yourself
 
 To update one time by hand: `claude plugin update deciderly@deciderly`. Then write `Update my Deciderly page`. Do this one time if your page is older than 1.5.0.
 
-## Optional: reminders
+## Optional: reminders (beta)
 
 Deciderly itself runs no code on your computer. If Claude still asks decisions only in the chat, add the small second plugin, only in the projects where you want it:
 
@@ -73,6 +73,8 @@ It has two hooks, and this is all that they do:
 - **Cost:** the second hook uses a little of your Claude usage at the end of each turn.
 - **Privacy:** Claude's last message goes to Claude with your own account. Nothing goes to another place.
 - **If a hook fails**, Claude Code shows a notice and goes on.
+- **Tested so far:** the reminder command prints its text on Windows and Linux. A real compaction and the check at the end of a turn are not tested in a real session yet. Tell us what you see in [#8](https://github.com/shayafek/deciderly/issues/8) and [#9](https://github.com/shayafek/deciderly/issues/9).
+- **Windows without Git Bash:** Claude Code runs the reminder in PowerShell and can show a warning about that. The reminder still works.
 - **To remove it:** `claude plugin uninstall deciderly-hooks@deciderly --scope project`.
 
 ## Examples
