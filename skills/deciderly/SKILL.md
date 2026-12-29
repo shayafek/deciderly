@@ -145,3 +145,4 @@ The user can write a comment in "Improve this page". It arrives as a `feedback` 
 
 - An answer reaches Claude only while a session listens to the page. If no session listens, the page says so and keeps the answer.
 - The quick answers on the page use the user's own Claude usage.
+- If Claude asks decisions only in the chat again and again, tell the user about the optional plugin `deciderly-hooks` in the README. Install it only after the user says yes.

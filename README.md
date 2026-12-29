@@ -55,6 +55,26 @@ Your link, questions and answers stay the same. If you changed the page yourself
 
 To update one time by hand: `claude plugin update deciderly@deciderly`. Then write `Update my Deciderly page`. Do this one time if your page is older than 1.5.0.
 
+## Optional: reminders
+
+Deciderly itself runs no code on your computer. If Claude still asks decisions only in the chat, add the small second plugin, only in the projects where you want it:
+
+```
+claude plugin install deciderly-hooks@deciderly --scope project
+```
+
+It has two hooks, and this is all that they do:
+
+| When | What runs | What it does |
+|---|---|---|
+| After Claude compacts a long conversation | One `echo` command with a fixed text | Reminds Claude of the page and its open questions |
+| When Claude ends a turn | One question to a small Claude model | Reads Claude's last message. If a real decision is only in the chat, Claude puts it on the page. Quick questions stay in the chat |
+
+- **Cost:** the second hook uses a little of your Claude usage at the end of each turn.
+- **Privacy:** Claude's last message goes to Claude with your own account. Nothing goes to another place.
+- **If a hook fails**, Claude Code shows a notice and goes on.
+- **To remove it:** `claude plugin uninstall deciderly-hooks@deciderly --scope project`.
+
 ## Examples
 
 Write these in a Claude session:
@@ -97,6 +117,10 @@ More in [PRIVACY.md](PRIVACY.md).
 ## Demo
 
 [Try the demo](https://claude.ai/artifact/WKYyXQojhe3KfgvGRHK8sa), or open `demo/index.html` in a browser. It has example questions and a pretend Claude. It saves and sends nothing.
+
+## Work on it with us
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before you start, so that nobody does the same task twice.
 
 ## Help and feedback
 

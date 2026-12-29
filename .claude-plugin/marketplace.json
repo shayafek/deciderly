@@ -1,8 +1,19 @@
 {
   "name": "deciderly",
-  "owner": { "name": "shayafek" },
+  "owner": {
+    "name": "shayafek"
+  },
   "description": "Deciderly: one page for every question Claude has for you.",
   "plugins": [
-    { "name": "deciderly", "source": "./", "description": "One page for every question Claude has for you." }
+    {
+      "name": "deciderly",
+      "source": "./",
+      "description": "One page for every question Claude has for you."
+    },
+    {
+      "name": "deciderly-hooks",
+      "source": "./plugins/deciderly-hooks",
+      "description": "Optional reminders for Deciderly: after a compaction, and for a decision that is only in the chat."
+    }
   ]
 }
