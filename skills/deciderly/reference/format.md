@@ -36,7 +36,7 @@ guide/version {page (version of the live page), sha256 (hash of the page.html th
 
 ## Settings of the user
 
-guide/prefs {hideProjects [], hideTypes [], order, start, update (empty = the page updates by itself, ask = ask first), by, at} has the settings of the user. Only the user changes them, on the page. Write a question for a hidden project or type as usual: the user can show it again.
+guide/prefs {hideProjects [], hideTypes [] (types that the user wants only in the chat), cards (false = small questions only in the chat), rule (own rule of the user), order, start, update (empty = the page updates by itself, ask = ask first), by, at} has the settings of the user. Only the user changes them, on the page. Write a question for a hidden project as usual: the user can show it again.
 
 ## Projects and milestones
 
@@ -48,4 +48,4 @@ Optional. threads/<key>: one document for a session that works on a milestone: {
 
 ## Links
 
-Page address + # + your key opens your items. # + item id opens one item. No # opens the first screen: the projects, or the questions if the user chose that in Settings.
+Page address + # + your key opens your items. # + item id opens one item. No # opens the first screen: the projects, or all questions if the user chose that in Settings.

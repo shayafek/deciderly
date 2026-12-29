@@ -6,9 +6,11 @@ When Claude works on more than one project, its questions get lost in long chats
 
 ![The first screen of Deciderly with three example projects and their milestones](docs/home.png)
 
+![A project with its milestones and questions](docs/project.png)
+
 ## What you can do
 
-- **See all projects first.** The first screen shows each project, its milestones and what waits for you, with the longest wait first. The questions of each project are there with Claude's suggestion. Press Start to answer them one by one. If you want only the questions, choose that in Settings.
+- **See all projects first.** The first screen has one line for each project: how far it is, what waits for you and for how long. Open a project to see its milestones and questions, and press Start to answer them one by one. Or see all questions in one list.
 - **Know who is next.** Each milestone says if the next step is yours or Claude's. A step that only you can do opens as a question, and you answer it on the page.
 - **Decide fast.** Compare the options in a table, or accept the suggestion with one key.
 - **Say "I don't understand".** One button, and Claude writes the question again in simpler words, with an example.
@@ -17,7 +19,8 @@ When Claude works on more than one project, its questions get lost in long chats
 - **Answer any type of question.** Decisions, texts to approve, open questions, tests and reports.
 - **Leave it for later.** Choose this evening, tomorrow, Sunday, or any date and time in a calendar. The question comes back by itself. Claude can also set a date for a question that is not for now.
 - **Keep work and personal apart.** Use one page for everything, or a separate page for each space.
-- **Choose what shows.** In Settings, hide a project or a type of question, and set the order of the list.
+- **Ask for a decision yourself.** Press New decision and write what you must decide. Claude prepares the options and a suggestion. In a session, write `Put this on Deciderly`.
+- **Choose what comes here.** In Settings, choose which types of question Claude puts on the page and which stay in the chat. Add your own rule, for example "Always ask me here about money". You can also hide a project.
 - **Delete old questions.** One question, or all open questions of a session.
 - **Send once.** A choice is saved at once, and you can undo it. Your answers go to the Claude session that asked only when you press Send. Press Send now to send one answer at once.
 
@@ -56,8 +59,9 @@ Write these in a Claude session:
 1. `Set up Deciderly` makes your page, one time.
 2. `Compare three ways to add sign-in to this app and put the decision on Deciderly` gives you a question with the options side by side.
 3. `Write a ticket for the export button, do a critic review and put it on Deciderly` gives you the ticket with suggested fixes to accept, change or skip.
-4. `Put every open question from this session on Deciderly` moves all open questions to the page.
-5. `Ask me this on Deciderly next Monday` keeps the question under Later until that day.
+4. `Put this on Deciderly` makes a decision from what you just discussed.
+5. `Put every open question from this session on Deciderly` moves all open questions to the page.
+6. `Ask me this on Deciderly next Monday` keeps the question under Later until that day.
 
 ## Your data
 

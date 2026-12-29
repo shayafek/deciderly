@@ -81,10 +81,15 @@ The first screen of the page shows each project with its milestones. The page co
 ## Ask a question
 
 1. If this session did not join the page, do the steps in "Join a page" first.
-2. Read `reference/rules.md` and `reference/format.md`.
+2. Read `reference/rules.md` and `reference/format.md`. Read `guide/prefs` one time in a session: the user chooses there which questions come to the page.
 3. Write the question as an `items/<id>` document. Count the words: 80 or less, and 40 or less for a small question.
 4. If the question is for a later date, write `showFrom`.
 5. Give the user the page address with `#` and your key, and one line about the question. For an urgent question, use the link of that question as the last message, and then send one alert to the phone if the session can do that.
+
+## When the user asks for a decision
+
+- **In the chat:** "Put this on Deciderly". Write the question from what you just discussed, with the options and your suggestion.
+- **On the page:** the button "New decision". The message has a line that starts with `new-` and says "Prepare this decision". Look at the project. Then write the options, your suggestion and the reason on that item, and keep the title of the user. Then delete its `decisions` document, so that the question is open for the user again.
 
 ## When the page sends a message
 
