@@ -4,7 +4,7 @@ The page has a database. Each heading below is one part of it.
 
 ## A question
 
-items/<id>: key (your key), owner {key, project, thread (name of the session), url (its claude.ai address, if it has one)}, project, order, state open|done, type decide|approve|answer|check|info (default decide), layout compare|quick|evidence|brief|critic, kind (2 or 3 words), urgent true, askedAt (time from the clock, never change it), asOf (date of the check, for example 26 Dec), sure high|medium|low, sureWhy, title, summary, wait, question, options [{id, label, what, downside, effort, undo, image}], rec (option id), why, multi, showFrom (ISO date and time: the page keeps the item under Later until then).
+items/<id>: key (your key), owner {key, project, thread (name of the session), url (its claude.ai address, if it has one, also the Remote Control address of a session on a computer)}, project, order, state open|done, type decide|approve|answer|check|info (default decide), layout compare|quick|evidence|brief|critic, kind (2 or 3 words), urgent true, askedAt (time from the clock, never change it), asOf (date of the check, for example 26 Dec), sure high|medium|low, sureWhy, title, summary, wait, question, options [{id, label, what, downside, effort, undo, image}], rec (option id), why, multi, showFrom (ISO date and time: the page keeps the item under Later until then), proof (https link to the result: a finished item shows it as See the result).
 
 ## Optional fields of a question
 
@@ -28,7 +28,7 @@ A line "ASK <id>" is a question or work on an item. Write each message as a new 
 
 ## Listeners
 
-guide/listeners has one entry for each session: the key as the field name, with {key, project, thread, at}. guide/home {key, project, thread, space} is the session that looks after the page itself: it gets the comments from Improve this page (feedback) and the page errors (errors).
+guide/listeners has one entry for each session: the key as the field name, with {key, project, thread, at, door, doorAt}. door is the address of the Send button of this session, and doorAt is the time when the session started to watch it. The page shows the button only if doorAt is there and more than one session listens. guide/home {key, project, thread, space, url (the address of this page)} is the session that looks after the page itself: it gets the comments from Improve this page (feedback) and the page errors (errors).
 
 ## Versions
 
