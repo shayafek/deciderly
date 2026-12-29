@@ -17,7 +17,7 @@ When Claude works on more than one project, its questions get lost in long chats
 - **Keep work and personal apart.** Use one page for everything, or a separate page for each space.
 - **Choose what shows.** In Settings, hide a project or a type of question, and set the order of the list.
 - **Delete old questions.** One question, or all open questions of a session.
-- **Send once.** A choice is saved at once, and you can undo it. Your answers go to the Claude session that asked only when you press Send.
+- **Send once.** A choice is saved at once, and you can undo it. Your answers go to the Claude session that asked only when you press Send. Press Send now to send one answer at once.
 
 ## Install
 
