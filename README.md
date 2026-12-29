@@ -10,7 +10,10 @@ When Claude works on more than one project, its questions get lost in long chats
 
 ## What you can do
 
-- **See all projects first.** The first screen has one line for each project: how far it is, what waits for you and for how long. Open a project to see its milestones and questions, and press Start to answer them one by one. Or see all questions in one list.
+- **See all projects first.** The first screen has one line for each project: how far it is, what waits for you and for how long. Open a project to see its milestones and questions, and press Start to answer them one by one. The numbers on top count all projects: what needs you, what is urgent, what waits for 3 days or more, what is in progress. Press a number to see only that.
+- **See what is new.** The page remembers your last visit and lists the new questions, answers, milestones and finished work since then.
+- **See since when.** Each question shows how long it waits and the exact time.
+- **Trust the milestones.** Each answer also asks Claude to check the milestones of that project. If they can be old, the page says so, and one button asks Claude to check.
 - **Know who is next.** Each milestone says if the next step is yours or Claude's. A step that only you can do opens as a question, and you answer it on the page.
 - **Decide fast.** Compare the options in a table, or accept the suggestion with one key.
 - **Say "I don't understand".** One button, and Claude writes the question again in simpler words, with an example.
@@ -75,7 +78,7 @@ More in [PRIVACY.md](PRIVACY.md).
 
 ## Limits
 
-- Claude updates the milestones when a session finishes a stage. The questions and the waiting times are always current.
+- Claude updates the milestones, at the end of a stage and after your answers. If work goes on in a session that writes nothing to the page, the page cannot see it. The questions and the waiting times are always current.
 - An answer reaches Claude only while a session listens to the page. If none listens, the page tells you and keeps your answer.
 - Tested in Claude Code. Other Claude apps can differ.
 

@@ -76,7 +76,9 @@ Never put a question of one project on the page of a different space. Work and p
 
 ## Keep the milestones true
 
-The first screen of the page shows each project with its milestones. The page counts the questions and the waiting time by itself. Change your milestone only when a stage ends or when the next step changes. Write who does the next step: `you` for the user, `claude` for you. The user sees "Waits for you" only if that is true.
+The first screen of the page shows each project with its milestones. The page counts the questions and the waiting time by itself. Change your milestone only when a stage ends or when the next step changes. Write who does the next step: `you` for the user, `claude` for you. The user sees "Waits for you" only if that is true. Write the time in `at` each time you check the milestones, also if nothing changed.
+
+The page helps you: with each answer it sends the line `MILESTONES <project id>`. Do the work, then check the milestones of that project. If work went on and `at` is more than a day older, the page tells the user that the milestones can be old, and the user can ask you to check them.
 
 ## Ask a question
 

@@ -7,7 +7,7 @@ Deciderly is a set of instructions and one web page. The author runs no server a
 ## What it stores, and where
 
 - Your copy of the page is an artifact in your own Claude account. It starts private.
-- The database of that artifact holds the questions from Claude, your answers, your messages on the page and the errors of the page.
+- The database of that artifact holds the questions from Claude, your answers, your messages on the page, the errors of the page, and what was there at your last visit, so that the page can show what is new.
 - Questions can contain personal data if your project contains it. Claude writes only what the question needs.
 
 ## Who gets data

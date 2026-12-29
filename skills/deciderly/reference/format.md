@@ -34,13 +34,17 @@ guide/listeners has one entry for each session: the key as the field name, with 
 
 guide/version {page (version of the live page), sha256 (hash of the page.html that you published), at, checkedAt (last time that a session looked for a newer plugin)}. guide/update {version, note, at, askedAt} makes the page show the button "Update now". The page writes askedAt when the user presses it. See "Keep Deciderly up to date" in SKILL.md.
 
+## Last visit
+
+guide/visit and guide/checks belong to the page: what was there at the last visit of the user, and when the user asked for a check of the milestones. The page shows from them what is new. Do not write them.
+
 ## Settings of the user
 
 guide/prefs {hideProjects [], hideTypes [] (types that the user wants only in the chat), cards (false = small questions only in the chat), rule (own rule of the user), order, start, update (empty = the page updates by itself, ask = ask first), by, at} has the settings of the user. Only the user changes them, on the page. Write a question for a hidden project as usual: the user can show it again.
 
 ## Projects and milestones
 
-projects/<id>: name (the same text as project on your items, because the page joins them by name), order, at (time of this change, from the clock), url (its claude.ai address, if it has one), milestones [{id, name, next (one short sentence), who you|claude (who does the next step), since (ISO time when it started to wait for the user), done, total, unit (for example steps finished), proof (link to the result)}]. done, total and unit make the progress bar. Leave them out if you do not count. An item can have milestone (the id), and the page then shows the question under that milestone. Seven milestones or fewer. Read the document again before you change it, and never change the project of another session.
+projects/<id>: name (the same text as project on your items, because the page joins them by name), order, at (the last time that you checked the milestones, from the clock, also if nothing changed), url (its claude.ai address, if it has one), milestones [{id, name, next (one short sentence), who you|claude (who does the next step), since (ISO time when it started to wait for the user), done, total, unit (for example steps finished), proof (link to the result)}]. done, total and unit make the progress bar. Leave them out if you do not count. An item can have milestone (the id), and the page then shows the question under that milestone. Seven milestones or fewer. Read the document again before you change it, and never change the project of another session.
 
 ## Sessions and updates
 
