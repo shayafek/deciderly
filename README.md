@@ -11,7 +11,7 @@ When Claude works on more than one project, its questions get lost in long chats
 ## What you can do
 
 - **See all projects first.** The first screen has one line for each project: how far it is, what waits for you and for how long. Open a project to see its milestones and questions, and press Start to answer them one by one. The numbers on top count all projects: what needs you, what is urgent, what waits for 3 days or more, what is in progress. Press a number to see only that.
-- **See what is new.** The page remembers your last visit and lists the new questions, answers, milestones and finished work since then.
+- **See what is new.** The page remembers your last visit and lists the new questions, answers, milestones and finished work since then. You can also see everything that happened in the last 24 hours or 7 days.
 - **See since when.** Each question shows how long it waits and the exact time.
 - **Trust the milestones.** Each answer also asks Claude to check the milestones of that project. If they can be old, the page says so, and one button asks Claude to check.
 - **Know who is next.** Each milestone says if the next step is yours or Claude's. A step that only you can do opens as a question, and you answer it on the page.
@@ -22,7 +22,7 @@ When Claude works on more than one project, its questions get lost in long chats
 - **Answer any type of question.** Decisions, texts to approve, open questions, tests and reports.
 - **Leave it for later.** Choose this evening, tomorrow, Sunday, or any date and time in a calendar. The question comes back by itself. Claude can also set a date for a question that is not for now.
 - **Keep work and personal apart.** Use one page for everything, or a separate page for each space.
-- **Ask for a decision yourself.** Press New decision and write what you must decide. Claude prepares the options and a suggestion. In a session, write `Put this on Deciderly`.
+- **Ask for something yourself.** Press New request. Ask Claude to prepare a decision, with the options and a suggestion, or give Claude a task. Claude asks you first before it sends, deletes, buys or publishes something. In a session, write `Put this on Deciderly`.
 - **Choose what comes here.** In Settings, choose which types of question Claude puts on the page and which stay in the chat. Add your own rule, for example "Always ask me here about money". You can also hide a project.
 - **Delete old questions.** One question, or all open questions of a session.
 - **Send once.** A choice is saved at once, and you can undo it. Your answers go to the Claude session that asked only when you press Send. Press Send now to send one answer at once.

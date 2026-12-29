@@ -1,7 +1,7 @@
 {
   "name": "deciderly-hooks",
   "displayName": "Deciderly reminders",
-  "version": "1.5.0",
+  "version": "1.6.1",
   "description": "Optional add-on for Deciderly. After a compaction it reminds Claude about the page. At the end of a turn it checks if a decision was asked only in the chat.",
   "author": {
     "name": "shayafek",

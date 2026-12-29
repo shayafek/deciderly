@@ -57,7 +57,7 @@ Use the artifact tools that this session has. The names can differ: one tool pub
 
 5. Write the database: `guide/agent` and `guide/listeners` from `guide.json`, and one `layouts/<id>` document for each entry of `layouts.json`.
 6. Do the steps in "Join a page".
-7. Write `guide/version`: `{page, sha256, at}`, with the version and the hash of the page that you published. Write `guide/home`: `{key, project, thread, space}` for this session. `space` is the name of the space, for example `Work`. Leave it out if there is only one page.
+7. Write `guide/version`: `{page, sha256, at}`, with the version and the hash of the page that you published. Write `guide/home`: `{key, project, thread, space, url}` for this session. `url` is the address of the page. `space` is the name of the space, for example `Work`. Leave it out if there is only one page.
 8. Add one first question of the type `info` that says the page is ready, and give the user the link.
 9. Tell the user to keep the page private. The questions can contain private information.
 10. Tell the user how to get new versions by themselves, one time: in Claude Code, `/plugin`, Marketplaces, `deciderly`, turn on auto-update. The page then updates by itself. The user can change that in Settings, "New versions".
@@ -68,7 +68,7 @@ Every session that puts a question on a page does this one time, before its firs
 
 1. Find the page. If the user has one Deciderly page, use it. If the user has more, use the page that has this project in `guide/listeners`. If no page has it, ask the user which page this project uses.
 2. Read `guide/listeners`. Choose a key: a short word for the project, for example `shop`. If a different session has that key, add a number, for example `shop-2`. If this session continues the work of a session that ended, take its key.
-3. Write your entry in `guide/listeners`: the key as the field name, with `{key, project, thread, at}`. Do not change the other entries.
+3. Write your entry in `guide/listeners`: the key as the field name, with `{key, project, thread, at}`. Do not change the other entries. If this session runs on a computer and Remote Control is on, use its address as `url` of the owner on your questions. The user can then open the session on the phone.
 4. Look for the project in `projects`. If it is not there, add it with its milestones, as `reference/format.md` says in "Projects and milestones". If you do not know the milestones, leave the list empty. Do not guess them.
 5. Watch the artifact for comments. If the session has no tool for it, tell the user: "I cannot see when you send your answers. Write `Read my answers on Deciderly` here after you press Send."
 
@@ -91,7 +91,11 @@ The page helps you: with each answer it sends the line `MILESTONES <project id>`
 ## When the user asks for a decision
 
 - **In the chat:** "Put this on Deciderly". Write the question from what you just discussed, with the options and your suggestion.
-- **On the page:** the button "New decision". The message has a line that starts with `new-` and says "Prepare this decision". Look at the project. Then write the options, your suggestion and the reason on that item, and keep the title of the user. Then delete its `decisions` document, so that the question is open for the user again.
+- **On the page:** the button "New request", then "Prepare a decision". The message has a line that starts with `new-` and says "Prepare this decision". Look at the project. Then write the options, your suggestion and the reason on that item, and keep the title of the user. Then delete its `decisions` document, so that the question is open for the user again.
+
+## When the user gives you a task
+
+The button "New request", then "Do a task". The message has a line that starts with `task-` and says "Do this task". Do the work if it can be undone and stays inside the project, and write each step in `chat`. Before a purchase, a delete, a release or a message to a person, stop and ask on the same item: write the options and your suggestion, then delete its `decisions` document. When the work is done, write `result`, `proof` (a link) and `state: done`.
 
 ## When the page sends a message
 
@@ -143,6 +147,6 @@ The user can write a comment in "Improve this page". It arrives as a `feedback` 
 
 ## Limits to tell the user
 
-- An answer reaches Claude only while a session listens to the page. If no session listens, the page says so and keeps the answer.
+- An answer reaches Claude only while a session listens to the page. If no session listens, the page says so and keeps the answer. If a session ended without a message, the question shows "Not picked up", and "Send it again" sends it to every session that listens.
 - The quick answers on the page use the user's own Claude usage.
 - If Claude asks decisions only in the chat again and again, tell the user about the optional plugin `deciderly-hooks` in the README. Install it only after the user says yes.
