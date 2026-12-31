@@ -40,7 +40,7 @@ Use the artifact tools that this session has. The names can differ: one tool pub
 4. Declare these capabilities, all in one declaration:
 
 ```json
-{"assets":{},"comments":{},"desktop":{},"sample":{},"db":{"rules":[
+{"assets":{},"comments":{},"desktop":{},"dictation":{},"sample":{},"db":{"rules":[
 {"path":"items","read":"owner","write":"owner"},
 {"path":"decisions","read":"owner","write":"owner"},
 {"path":"chat","read":"owner","write":"owner"},
@@ -84,7 +84,7 @@ The page helps you: with each answer it sends the line `MILESTONES <project id>`
 
 1. If this session did not join the page, do the steps in "Join a page" first.
 2. Read `reference/rules.md` and `reference/format.md`. Read `guide/prefs` one time in a session: the user chooses there which questions come to the page.
-3. Write the question as an `items/<id>` document. Count the words: 80 or less, and 40 or less for a small question.
+3. Write the question as an `items/<id>` document. Count the words: 80 or less, and 40 or less for a small question. The background and the quote do not count. Always write `background` and `source`: the user reads the question without the conversation next to it.
 4. If the question is for a later date, write `showFrom`.
 5. Give the user the page address with `#` and your key, and one line about the question. For an urgent question, use the link of that question as the last message, and then send one alert to the phone if the session can do that.
 
@@ -97,13 +97,38 @@ The page helps you: with each answer it sends the line `MILESTONES <project id>`
 
 The button "New request", then "Do a task". The message has a line that starts with `task-` and says "Do this task". Do the work if it can be undone and stays inside the project, and write each step in `chat`. Before a purchase, a delete, a release or a message to a person, stop and ask on the same item: write the options and your suggestion, then delete its `decisions` document. When the work is done, write `result`, `proof` (a link) and `state: done`.
 
+## Search for open points
+
+The button "Deep search". The message has a line `SCAN <project id>: <what to read>`. The user wants to find questions and promises that got lost in the conversations. The search changes nothing outside the page.
+
+1. Read `guide/scan-<project id>` and `guide/seen-<project id>`. Write `takenAt` from the clock. Merge, and never replace the document.
+2. Read the conversations of that period that this session can read. If it can read only its own conversation, read that one, and also the issues, the pull requests and the notes of the project. Never read other folders of the computer without the yes of the user.
+3. Collect what still waits for the user: a question without an answer, an approval that nobody carried out, a promise that is not done, a remark that never became a decision or a ticket.
+4. Compare each point with all items on the page, open and done, of all projects. Compare the subject, not only the title. Compare it also with `guide/seen-<project id>`, the milestones and the live state of the work.
+5. A point that is already an item, or is in `seen`, never becomes a new item, also when the user searches the same days again. If something new happened after the answer, open the old item again, write what is new in `changed`, and raise `rev`.
+6. Write each new point as a full item with `background`, `source`, options and your suggestion, and `found: "scan"`.
+7. Add each point that is settled, or that the user deleted, to `guide/seen-<project id>`.
+8. Merge the result into `guide/scan-<project id>`, with a new entry in front of `runs`. Do this also when you found nothing. In `note`, say what you could not read.
+
+If the line says "then every day", make one daily scheduled task that does the same since the last search, if this app has scheduled tasks. It uses a part of the Claude plan of the user each day. Tell the user how to stop it, and write `daily: true`. If the app has none, tell the user. Never copy a password, a key or private data of a client.
+
+## Check a project
+
+The button "Project check". The message has a line `CHECK <project id>`. The user wants to know what to improve. The check changes nothing.
+
+1. Write `takenAt` in `guide/check-<project id>`. Read `guide/checkme-<project id>`, and never bring back a point that has an entry there.
+2. Look at what this session can read. Conversations: too long, finished but still open, two with the same goal. Questions: the same question two times, or settled. Plan: milestones without a next step, or with no change for 14 days. Code: old pull requests, merged branches, very long instruction files. Rules: notes that say the same thing or do not agree. Cost: scheduled tasks that fail or run too often.
+3. Write 10 findings or fewer, the most important first. Measure, never guess. Keep the same `id` for the same point in each check. In `note`, say what you could not read.
+
+The user chooses points on the page. They come as one task with the ids in brackets. Do them, and stop before a delete, a merge, a release or a message to a person.
+
 ## When the page sends a message
 
 The page sends one comment that starts with `FOR:` and names one or more keys.
 
 1. If your key is not there, do nothing.
 2. Read only the named items, with their `decisions` or `chat` documents.
-3. For an answer, do the selected option only. For a line with `ASK`, do the work and write each step and the answer in `chat`.
+3. For an answer, do the selected option only. For a line with `ASK`, do the work and write each step and the answer in `chat`. A long message has only the names of the items: read each document, and do all of them.
 4. The permission rules of this session stay in force. If the session asks for an approval, ask the user.
 5. Write the result on the item.
 
@@ -132,6 +157,8 @@ If a message from the page says `UPDATE the page`, the user pressed the button. 
 5. Write `guide/version`: `{page, sha256, at, checkedAt}`, with the version and the hash of the file that you published. Delete `guide/update`.
 6. If the update fails, write the reason in `errors` and tell the user. The old version stays live.
 
+A page older than 1.7.0 has no speech button: it needs the capability `dictation` from step 4 in "Set up".
+
 A page older than 1.4.0 has no projects: add your own project as in "Join a page".
 
 ## Improve the page
@@ -148,5 +175,7 @@ The user can write a comment in "Improve this page". It arrives as a `feedback` 
 ## Limits to tell the user
 
 - An answer reaches Claude only while a session listens to the page. If no session listens, the page says so and keeps the answer. If a session ended without a message, the question shows "Not picked up", and "Send it again" sends it to every session that listens.
+- A search reads only the conversations that this session can read. It does not see conversations of other apps.
+- The microphone button is there only in a browser like Chrome and in the desktop app. On a phone, use the microphone of the keyboard.
 - The quick answers on the page use the user's own Claude usage.
 - If Claude asks decisions only in the chat again and again, tell the user about the optional plugin `deciderly-hooks` in the README. Install it only after the user says yes.
