@@ -4,11 +4,11 @@ The page has a database. Each heading below is one part of it.
 
 ## A question
 
-items/<id>: key (your key), owner {key, project, thread (name of the session), url (its claude.ai address, if it has one, also the Remote Control address of a session on a computer)}, project, order, state open|done, type decide|approve|answer|check|info (default decide), layout compare|quick|evidence|brief|critic, kind (2 or 3 words), urgent true, askedAt (time from the clock, never change it), asOf (date of the check, for example 26 Dec), sure high|medium|low, sureWhy, title, summary, wait, question, options [{id, label, what, downside, effort, undo, image}], rec (option id), why, multi, showFrom (ISO date and time: the page keeps the item under Later until then), proof (https link to the result: a finished item shows it as See the result).
+items/<id>: key (your key), owner {key, project, thread (name of the session), url (its claude.ai address, if it has one, also the Remote Control address of a session on a computer)}, project, order, state open|done, type decide|approve|answer|check|info (default decide), layout compare|quick|evidence|brief|critic, kind (2 or 3 words), urgent true, askedAt (time from the clock, never change it), asOf (date of the check, for example 26 Dec), sure high|medium|low, sureWhy, title, summary, wait, question, options [{id, label, what, downside, effort, undo, image}], rec (option id), why, multi, showFrom (ISO date and time: the page keeps the item under Later until then), proof (https link to the result: a finished item shows it as See the result). Always: background (two to five sentences) and source {quote (the real words, never changed), who, at, thread, url (a claude.ai link, if there is one)}. The page shows them as What happened before. found scan means that a deep search found it.
 
 ## Optional fields of a question
 
-compare [{label, values {optionId: text}, best: optionId}], image (address of an uploaded asset), imageAlt, imageCaption, checked [], unchecked [], facts [{label, value}], background, next, links [{label, url}]. approve: draft {to, subject, text}. check: steps [].
+compare [{label, values {optionId: text}, best: optionId}], image (address of an uploaded asset), imageAlt, imageCaption, checked [], unchecked [], facts [{label, value}], next, links [{label, url}]. approve: draft {to, subject, text}. check: steps [].
 
 ## A question with critic issues
 
@@ -33,6 +33,14 @@ guide/listeners has one entry for each session: the key as the field name, with 
 ## Versions
 
 guide/version {page (version of the live page), sha256 (hash of the page.html that you published), at, checkedAt (last time that a session looked for a newer plugin)}. guide/update {version, note, at, askedAt} makes the page show the button "Update now". The page writes askedAt when the user presses it. See "Keep Deciderly up to date" in SKILL.md.
+
+## Searches
+
+guide/scan-<project id>: the page writes askedAt, days and daily. You write takenAt and at (from the clock), read (number of conversations), found (number of new items), note, and runs [{at, auto, scope, read, found, new [item ids], log [{t (short title), why, url}], note}], the newest first, 30 or fewer. log has the points that you saw and did not bring, with the reason. guide/seen-<project id> {list [{t, why, at, url}]} has the points that are settled, the newest 200.
+
+## Project checks
+
+guide/check-<project id>: the page writes askedAt. You write takenAt, at, read, note and findings [{id (the same in each check), area threads|questions|plan|code|rules|cost, level now|soon|idea, title, why (with the number that you measured), fix (what you would do, one sentence), url}]. guide/checkme-<project id> belongs to the page: the points that the user chose or hid. Do not write it.
 
 ## Last visit
 

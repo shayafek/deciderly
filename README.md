@@ -17,6 +17,11 @@ When Claude works on more than one project, its questions get lost in long chats
 - **Know who is next.** Each milestone says if the next step is yours or Claude's. A step that only you can do opens as a question, and you answer it on the page.
 - **Decide fast.** Compare the options in a table, or accept the suggestion with one key.
 - **Say "I don't understand".** One button, and Claude writes the question again in simpler words, with an example.
+- **Read what happened before.** Each question has a short background and the real words from the conversation, so you can decide without looking for the chat.
+- **Find what got lost.** Press Deep search. Claude looks in the conversations it can read for open questions and promises, and brings each one as a full decision. A report shows each search and what it left out, and a settled point does not come back.
+- **See what to improve.** The project check lists things such as questions that are too old, old pull requests or rules that say the same thing. Choose the points, and Claude does them. It asks you before it deletes, merges or sends something.
+- **Use it on the phone.** The first screen is a short list, and the header takes you from project to project.
+- **Speak instead of type.** Text fields have a microphone button in Chrome and in the desktop app. It uses the dictation of Claude.
 - **Ask back.** Ask "why not the second option?" or "make another design" on the question. You see each step and the answer there.
 - **Get a second opinion on a ticket.** Critics check the text. You accept, change or skip each suggested fix, and the text updates at once.
 - **Answer any type of question.** Decisions, texts to approve, open questions, tests and reports.
@@ -93,7 +98,7 @@ Write these in a Claude session:
 - The page is an artifact in your own Claude account. It is private until you share it. Do not share your own page publicly. Share this repository or the demo.
 - Your questions, answers and messages are in the database of your artifact.
 - This project has no server, and the author gets no data.
-- Quick answers on the page go to Claude with your own account and usage.
+- Quick answers on the page go to Claude with your own account and usage. A deep search and a project check use your Claude plan too.
 - The page loads two fonts from Google Fonts. It connects to nothing else outside Claude.
 
 More in [PRIVACY.md](PRIVACY.md).
@@ -101,6 +106,7 @@ More in [PRIVACY.md](PRIVACY.md).
 ## Limits
 
 - Claude updates the milestones, at the end of a stage and after your answers. If work goes on in a session that writes nothing to the page, the page cannot see it. The questions and the waiting times are always current.
+- A deep search reads only what your Claude session can read. In some apps that is only the conversation where it runs.
 - An answer reaches Claude only while a session listens to the page. If none listens, the page tells you and keeps your answer.
 - Tested in Claude Code. Other Claude apps can differ.
 
